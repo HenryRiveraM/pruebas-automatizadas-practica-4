@@ -10,13 +10,13 @@ Entonces('veo las categorías {string}, {string} y {string}') do |phones, laptop
   end
 end
 
-Cuando('selecciono la categoría {string}') do |category|
+Cuando('(que )selecciono la categoría {string}') do |category|
   within '.list-group' do
     click_link(category, exact: true)
   end
 end
 
-Entonces('veo {string} en la lista de productos') do |product|
+Entonces('(que )veo {string} en la lista de productos') do |product|
   within '#tbodyid' do
     expect(page).to have_link(product, exact: true)
   end
@@ -28,7 +28,7 @@ Entonces('no veo {string} en la lista de productos') do |product|
   end
 end
 
-Cuando('abro {string} desde la lista de productos') do |product|
+Cuando('(que )abro {string} desde la lista de productos') do |product|
   within '#tbodyid' do
     click_link(product, exact: true)
   end
@@ -41,4 +41,17 @@ end
 Entonces('veo {string} como precio del producto') do |price|
   expected_price = /\A#{Regexp.escape(price)}\s*\*includes tax\z/
   expect(page).to have_css('.price-container', text: expected_price)
+end
+
+Cuando('pulso el botón {string} del catálogo') do |button|
+  click_button(button, exact: true)
+end
+
+Cuando('regreso a Home') do
+  click_link('Home', href: 'index.html')
+end
+
+Dado('que veo {string} como precio de {string} en el catálogo') do |price, product|
+  card = find('#tbodyid .card', text: product)
+  expect(card).to have_css('h5', exact_text: price)
 end

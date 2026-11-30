@@ -22,3 +22,32 @@ Característica: Catálogo de productos de Demoblaze
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Entonces veo "Samsung galaxy s6" como nombre del producto
     Y veo "$360" como precio del producto
+
+  Escenario: Filtrar por teléfonos
+    Dado que veo "Sony vaio i5" en la lista de productos
+    Cuando selecciono la categoría "Phones"
+    Entonces no veo "Sony vaio i5" en la lista de productos
+    Y veo "Samsung galaxy s6" en la lista de productos
+
+  Escenario: Filtrar por monitores
+    Cuando selecciono la categoría "Monitors"
+    Entonces veo "Apple monitor 24" en la lista de productos
+    Y no veo "Samsung galaxy s6" en la lista de productos
+
+  Escenario: Avanzar a la siguiente página del catálogo
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Cuando pulso el botón "Next" del catálogo
+    Entonces veo "Apple monitor 24" en la lista de productos
+    Y no veo "Samsung galaxy s6" en la lista de productos
+
+  Escenario: Verificar que el precio del catálogo coincida con el de la ficha
+    Dado que veo "$360" como precio de "Samsung galaxy s6" en el catálogo
+    Cuando abro "Samsung galaxy s6" desde la lista de productos
+    Entonces veo "$360" como precio del producto
+
+  Escenario: Restablecer el catálogo desde Home
+    Dado que selecciono la categoría "Monitors"
+    Y veo "Apple monitor 24" en la lista de productos
+    Cuando regreso a Home
+    Entonces veo "Samsung galaxy s6" en la lista de productos
+    Y veo "Sony vaio i5" en la lista de productos
