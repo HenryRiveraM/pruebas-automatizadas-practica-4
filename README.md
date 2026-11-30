@@ -25,3 +25,17 @@ Para generar un reporte local sin abrir una ventana de Chrome, ejecuta lo siguie
 mkdir -p reports
 HEADLESS=1 bundle exec cucumber --tags @smoke --format pretty --format html --out reports/smoke.html --publish-quiet
 ```
+
+## Pruebas de inicio de sesión
+
+Estas pruebas verifican que una cuenta existente pueda iniciar sesión y que Demoblaze rechace una contraseña incorrecta. Lee tus credenciales desde la terminal. En zsh, la contraseña se captura sin mostrarla en pantalla.
+
+```zsh
+read 'DEMOBLAZE_USER?Usuario de Demoblaze: '
+read -s 'DEMOBLAZE_PASSWORD?Contraseña de Demoblaze: '
+echo
+DEMOBLAZE_USER="$DEMOBLAZE_USER" DEMOBLAZE_PASSWORD="$DEMOBLAZE_PASSWORD" bundle exec cucumber --tags @inicio_sesion --publish-quiet
+unset DEMOBLAZE_USER DEMOBLAZE_PASSWORD
+```
+
+Para ejecutar también el catálogo, cambia la etiqueta del comando a `--tags '@smoke or @inicio_sesion'`.
