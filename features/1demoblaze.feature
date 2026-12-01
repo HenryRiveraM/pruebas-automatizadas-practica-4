@@ -9,11 +9,12 @@ Característica: Catálogo de productos de Demoblaze
     Dado que abro la página de inicio de Demoblaze
 
   Escenario: Ver el catálogo de productos
+    Cuando abro el catálogo desde "PRODUCT STORE"
     Entonces veo las categorías "Phones", "Laptops" y "Monitors"
     Y veo "Samsung galaxy s6" en la lista de productos
 
   Escenario: Filtrar por laptops
-    Y veo "Samsung galaxy s6" en la lista de productos
+    Dado que veo "Samsung galaxy s6" en la lista de productos
     Cuando selecciono la categoría "Laptops"
     Entonces veo "Sony vaio i5" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos

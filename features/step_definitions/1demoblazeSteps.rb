@@ -55,3 +55,7 @@ Dado('que veo {string} como precio de {string} en el catálogo') do |price, prod
   card = find('#tbodyid .card', text: product)
   expect(card).to have_css('h5', exact_text: price)
 end
+
+Cuando('abro el catálogo desde {string}') do |enlace|
+  click_link(enlace, id: 'nava')
+end
