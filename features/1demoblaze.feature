@@ -88,3 +88,12 @@ Característica: Catálogo de productos de Demoblaze
     Y abro "Apple monitor 24" desde la lista de productos
     Entonces veo "Apple monitor 24" como nombre del producto
     Y veo "$400" como precio del producto
+
+  @SM-01
+  Escenario: Volver al inicio del catálogo desde la segunda página
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Y pulso el botón "Next" del catálogo
+    Y veo "Apple monitor 24" en la lista de productos
+    Cuando abro el catálogo desde "PRODUCT STORE"
+    Entonces veo "Samsung galaxy s6" en la lista de productos
+    Y no veo "Apple monitor 24" en la lista de productos
