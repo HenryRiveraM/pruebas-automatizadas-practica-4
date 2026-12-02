@@ -45,3 +45,7 @@ Cuando('(que )agrego {string} y {string} al carrito') do |primero, segundo|
     end
   end
 end
+
+Entonces('no veo {string} en el carrito') do |producto|
+  expect(page).to have_no_css('#tbodyid td', exact_text: producto)
+end

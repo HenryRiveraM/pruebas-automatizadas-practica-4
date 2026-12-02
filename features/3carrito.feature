@@ -42,3 +42,13 @@ Característica: Carrito de compras de Demoblaze
     Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
     Y veo "Sony vaio i5" con precio "790" en el carrito
     Y el total del carrito es "1150"
+
+  @SM-06
+  Escenario: Recalcular el total cuando se elimina un producto
+    Dado que agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1150"
+    Cuando elimino "Samsung galaxy s6" del carrito
+    Entonces veo "Sony vaio i5" con precio "790" en el carrito
+    Y no veo "Samsung galaxy s6" en el carrito
+    Y el total del carrito es "790"
