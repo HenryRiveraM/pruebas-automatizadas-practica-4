@@ -97,3 +97,18 @@ Característica: Catálogo de productos de Demoblaze
     Cuando abro el catálogo desde "PRODUCT STORE"
     Entonces veo "Samsung galaxy s6" en la lista de productos
     Y no veo "Apple monitor 24" en la lista de productos
+
+  @SM-03
+  Esquema del escenario: Cambiar a otra categoría desde un filtro aplicado
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Y veo "Sony vaio i5" en la lista de productos
+    Y selecciono la categoría "<origen>"
+    Y veo "<anterior>" en la lista de productos
+    Y no veo "<excluido>" en la lista de productos
+    Cuando selecciono la categoría "<destino>"
+    Entonces veo "<nuevo>" en la lista de productos
+    Y no veo "<anterior>" en la lista de productos
+
+    Ejemplos:
+      | origen   | anterior          | excluido          | destino  | nuevo             |
+      | Phones   | Samsung galaxy s6 | Sony vaio i5      | Monitors | Apple monitor 24  |
