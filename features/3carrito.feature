@@ -86,3 +86,13 @@ Característica: Carrito de compras de Demoblaze
       | Phones    | Nokia lumia 1520 | 820    | 1180  |
       | Monitors  | Apple monitor 24 | 400    | 760   |
       | Monitors  | ASUS Full HD     | 230    | 590   |
+
+  @SM-06
+  Escenario: Conservar el carrito al recargar
+    Dado que agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1150"
+    Cuando recargo la página
+    Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y veo "Sony vaio i5" con precio "790" en el carrito
+    Y el total del carrito es "1150"
