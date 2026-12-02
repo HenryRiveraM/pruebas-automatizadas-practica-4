@@ -19,3 +19,36 @@ Característica: Carrito de compras de Demoblaze
     Y veo "Samsung galaxy s6" en el carrito
     Cuando elimino "Samsung galaxy s6" del carrito
     Entonces el carrito queda vacío
+
+  @SM-05
+  Esquema del escenario: Agregar al carrito un producto de la categoría elegida
+    Dado que selecciono la categoría "<categoria>"
+    Cuando abro "<producto>" desde la lista de productos
+    Y agrego el producto al carrito
+    Y abro el carrito
+    Entonces veo "<producto>" con precio "<precio>" en el carrito
+    Y el total del carrito es "<precio>"
+
+    Ejemplos:
+      | categoria | producto         | precio |
+      | Laptops   | Sony vaio i5     | 790    |
+      | Monitors  | Apple monitor 24 | 400    |
+
+  @SM-06
+  Escenario: Sumar los precios de dos productos del carrito
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Cuando agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y veo "Sony vaio i5" con precio "790" en el carrito
+    Y el total del carrito es "1150"
+
+  @SM-06
+  Escenario: Recalcular el total cuando se elimina un producto
+    Dado que agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1150"
+    Cuando elimino "Samsung galaxy s6" del carrito
+    Entonces veo "Sony vaio i5" con precio "790" en el carrito
+    Y no veo "Samsung galaxy s6" en el carrito
+    Y el total del carrito es "790"

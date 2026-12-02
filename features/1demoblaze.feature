@@ -52,3 +52,31 @@ Característica: Catálogo de productos de Demoblaze
     Cuando regreso a Home
     Entonces veo "Samsung galaxy s6" en la lista de productos
     Y veo "Sony vaio i5" en la lista de productos
+
+  @SM-03
+  Esquema del escenario: Cambiar entre categorías del catálogo
+    Dado que selecciono la categoría "<origen>"
+    Y veo "<anterior>" en la lista de productos
+    Cuando selecciono la categoría "<destino>"
+    Entonces veo "<nuevo>" en la lista de productos
+    Y no veo "<anterior>" en la lista de productos
+
+    Ejemplos:
+      | origen   | anterior          | destino  | nuevo             |
+      | Phones   | Samsung galaxy s6 | Laptops  | Sony vaio i5      |
+      | Laptops  | Sony vaio i5      | Monitors | Apple monitor 24  |
+      | Monitors | Apple monitor 24  | Phones   | Samsung galaxy s6 |
+
+  @SM-04
+  Esquema del escenario: Ver el nombre, precio, descripción e imagen de un producto
+    Dado que selecciono la categoría "<categoria>"
+    Cuando abro "<producto>" desde la lista de productos
+    Entonces veo "<producto>" como nombre del producto
+    Y veo "<precio>" como precio del producto
+    Y veo la descripción y la imagen del producto
+
+    Ejemplos:
+      | categoria | producto         | precio |
+      | Laptops   | Sony vaio i5     | $790   |
+      | Monitors  | Apple monitor 24 | $400   |
+      | Phones    | Nokia lumia 1520 | $820   |

@@ -37,3 +37,16 @@ Característica: Inicio de sesión en Demoblaze
     Y recargo la página
     Entonces veo "Log in" y no veo "Log out" ni el saludo
     Y veo la opción de registro
+
+  @SM-02 @smoke
+  Esquema del escenario: Rechazar campos obligatorios vacíos al iniciar sesión
+    Dado que abro el formulario de inicio de sesión
+    Cuando envío el formulario con usuario "<usuario>" y contraseña "<clave>"
+    Entonces aparece la alerta "Please fill out Username and Password."
+    Y veo "Log in" y no veo "Log out" ni el saludo
+
+    Ejemplos:
+      | usuario          | clave          |
+      |                  | clave-de-prueba |
+      | usuario-de-prueba |                |
+      |                  |                |

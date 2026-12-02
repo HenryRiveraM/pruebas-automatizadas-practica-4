@@ -28,3 +28,24 @@ end
 Entonces('el carrito queda vacío') do
   expect(page).to have_no_css('#tbodyid tr')
 end
+
+Entonces('veo {string} con precio {string} en el carrito') do |producto, precio|
+  fila = find('#tbodyid tr', text: producto)
+  expect(fila).to have_css('td', exact_text: precio)
+end
+
+Cuando('(que )agrego {string} y {string} al carrito') do |primero, segundo|
+  [primero, segundo].each do |producto|
+    visit '/index.html'
+    within '#tbodyid' do
+      click_link(producto, exact: true)
+    end
+    accept_alert(/\AProduct added\.?\z/) do
+      click_link('Add to cart', exact: true)
+    end
+  end
+end
+
+Entonces('no veo {string} en el carrito') do |producto|
+  expect(page).to have_no_css('#tbodyid td', exact_text: producto)
+end
