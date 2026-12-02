@@ -128,3 +128,4 @@ Característica: Catálogo de productos de Demoblaze
       | Phones    | Samsung galaxy s7 | $800   |
       | Phones    | Nexus 6           | $650   |
       | Phones    | HTC One M9        | $700   |
+      | Laptops   | Sony vaio i5      | $790   |
