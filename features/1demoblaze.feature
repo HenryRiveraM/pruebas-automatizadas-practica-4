@@ -114,3 +114,15 @@ Característica: Catálogo de productos de Demoblaze
       | Phones   | Samsung galaxy s6 | Sony vaio i5      | Monitors | Apple monitor 24  |
       | Laptops  | Sony vaio i5      | Samsung galaxy s6 | Phones   | Samsung galaxy s6 |
       | Monitors | Apple monitor 24  | Samsung galaxy s6 | Laptops  | Sony vaio i5      |
+
+  @SM-04
+  Esquema del escenario: Comparar el precio del catálogo con el de la ficha
+    Dado que selecciono la categoría "<categoria>"
+    Y veo "<precio>" como precio de "<producto>" en el catálogo
+    Cuando abro "<producto>" desde la lista de productos
+    Entonces veo "<producto>" como nombre del producto
+    Y veo "<precio>" como precio del producto
+
+    Ejemplos:
+      | categoria | producto          | precio |
+      | Phones    | Samsung galaxy s7 | $800   |

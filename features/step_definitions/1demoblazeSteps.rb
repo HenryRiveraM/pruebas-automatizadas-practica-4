@@ -51,7 +51,7 @@ Cuando('regreso a Home') do
   click_link('Home', href: 'index.html')
 end
 
-Dado('que veo {string} como precio de {string} en el catálogo') do |price, product|
+Dado('(que )veo {string} como precio de {string} en el catálogo') do |price, product|
   card = find('#tbodyid .card', text: product)
   expect(card).to have_css('h5', exact_text: price)
 end
