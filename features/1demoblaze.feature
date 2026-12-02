@@ -52,3 +52,15 @@ Característica: Catálogo de productos de Demoblaze
     Cuando regreso a Home
     Entonces veo "Samsung galaxy s6" en la lista de productos
     Y veo "Sony vaio i5" en la lista de productos
+
+  @SM-03
+  Esquema del escenario: Cambiar entre categorías del catálogo
+    Dado que selecciono la categoría "<origen>"
+    Y veo "<anterior>" en la lista de productos
+    Cuando selecciono la categoría "<destino>"
+    Entonces veo "<nuevo>" en la lista de productos
+    Y no veo "<anterior>" en la lista de productos
+
+    Ejemplos:
+      | origen   | anterior          | destino  | nuevo             |
+      | Phones   | Samsung galaxy s6 | Laptops  | Sony vaio i5      |
