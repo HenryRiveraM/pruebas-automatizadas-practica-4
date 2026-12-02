@@ -41,3 +41,22 @@ end
 Entonces('el formulario de compra se oculta') do
   expect(page).to have_no_css('#orderModal')
 end
+
+Cuando('intento comprar con nombre {string} y tarjeta {string}') do |nombre, tarjeta|
+  within '#orderModal' do
+    fill_in 'name', with: nombre
+    fill_in 'card', with: tarjeta
+    @alerta_compra = accept_alert do
+      click_button 'Purchase', exact: true
+    end
+  end
+end
+
+Entonces('aparece el aviso de compra {string}') do |mensaje|
+  expect(@alerta_compra).to eq(mensaje)
+end
+
+Entonces('el formulario de compra sigue visible') do
+  expect(page).to have_css('#orderModal')
+  expect(page).to have_no_css('.sweet-alert.visible')
+end
