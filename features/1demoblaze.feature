@@ -126,3 +126,4 @@ Característica: Catálogo de productos de Demoblaze
     Ejemplos:
       | categoria | producto          | precio |
       | Phones    | Samsung galaxy s7 | $800   |
+      | Phones    | Nexus 6           | $650   |
