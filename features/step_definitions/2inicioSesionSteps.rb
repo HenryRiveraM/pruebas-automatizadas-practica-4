@@ -54,3 +54,13 @@ end
 Entonces('veo la opción de registro') do
   expect(page).to have_link('Sign up', exact: true)
 end
+
+Cuando('envío el formulario con usuario {string} y contraseña {string}') do |usuario, clave|
+  within '#logInModal' do
+    fill_in 'loginusername', with: usuario
+    fill_in 'loginpassword', with: clave
+    @alerta_inicio_sesion = accept_alert do
+      click_button 'Log in'
+    end
+  end
+end
