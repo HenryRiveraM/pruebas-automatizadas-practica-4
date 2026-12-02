@@ -39,3 +39,13 @@ Característica: Variantes del proceso de compra
       | Phones    | Nexus 6          | 650    |
       | Laptops   | Sony vaio i5     | 790    |
       | Monitors  | Apple monitor 24 | 400    |
+
+  Escenario: Comprar dos productos en un solo pedido
+    Dado que agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1150"
+    Cuando abro el formulario "Place Order"
+    Y confirmo la compra con datos ficticios
+    Y acepto la confirmación de compra y vuelvo al carrito
+    Entonces la confirmación muestra "Thank you for your purchase!" con un identificador y un importe de "1150 USD"
+    Y el carrito queda vacío
