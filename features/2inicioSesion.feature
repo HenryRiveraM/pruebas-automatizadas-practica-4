@@ -65,3 +65,12 @@ Característica: Inicio de sesión en Demoblaze
     Y aparece la alerta "Wrong password."
     Cuando inicio sesión con mi usuario y contraseña correctos
     Entonces veo "Welcome" seguido de mi nombre de usuario y el enlace "Log out"
+
+  @SM-08
+  Escenario: Volver a mostrar el menú de visitante inmediatamente al cerrar sesión
+    Dado que abro el formulario de inicio de sesión
+    Y inicio sesión con mi usuario y contraseña correctos
+    Y veo "Welcome" seguido de mi nombre de usuario y el enlace "Log out"
+    Cuando cierro mi sesión
+    Entonces veo "Log in" y no veo "Log out" ni el saludo
+    Y veo la opción de registro
