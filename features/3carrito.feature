@@ -84,3 +84,4 @@ Característica: Carrito de compras de Demoblaze
     Ejemplos:
       | categoria | producto         | precio | total |
       | Phones    | Nokia lumia 1520 | 820    | 1180  |
+      | Monitors  | Apple monitor 24 | 400    | 760   |
