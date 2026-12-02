@@ -129,3 +129,4 @@ Característica: Catálogo de productos de Demoblaze
       | Phones    | Nexus 6           | $650   |
       | Phones    | HTC One M9        | $700   |
       | Laptops   | Sony vaio i5      | $790   |
+      | Monitors  | Apple monitor 24  | $400   |
