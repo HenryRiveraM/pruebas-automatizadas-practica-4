@@ -113,3 +113,4 @@ Característica: Catálogo de productos de Demoblaze
       | origen   | anterior          | excluido          | destino  | nuevo             |
       | Phones   | Samsung galaxy s6 | Sony vaio i5      | Monitors | Apple monitor 24  |
       | Laptops  | Sony vaio i5      | Samsung galaxy s6 | Phones   | Samsung galaxy s6 |
+      | Monitors | Apple monitor 24  | Samsung galaxy s6 | Laptops  | Sony vaio i5      |
