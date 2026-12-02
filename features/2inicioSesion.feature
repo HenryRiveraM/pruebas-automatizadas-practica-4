@@ -57,3 +57,11 @@ Característica: Inicio de sesión en Demoblaze
     Cuando envío el formulario con un usuario inexistente
     Entonces aparece la alerta "User does not exist."
     Y veo "Log in" y no veo "Log out" ni el saludo
+
+  @SM-02
+  Escenario: Recuperar el acceso tras corregir la contraseña
+    Dado que abro el formulario de inicio de sesión
+    Y intento iniciar sesión con mi usuario y una contraseña incorrecta
+    Y aparece la alerta "Wrong password."
+    Cuando inicio sesión con mi usuario y contraseña correctos
+    Entonces veo "Welcome" seguido de mi nombre de usuario y el enlace "Log out"
