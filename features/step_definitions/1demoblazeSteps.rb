@@ -59,3 +59,8 @@ end
 Cuando('abro el catálogo desde {string}') do |enlace|
   click_link(enlace, id: 'nava')
 end
+
+Entonces('veo la descripción y la imagen del producto') do
+  expect(page).to have_css('#more-information p', text: /\S/)
+  expect(page).to have_css('#imgp img[src]')
+end

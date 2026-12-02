@@ -66,3 +66,15 @@ Característica: Catálogo de productos de Demoblaze
       | Phones   | Samsung galaxy s6 | Laptops  | Sony vaio i5      |
       | Laptops  | Sony vaio i5      | Monitors | Apple monitor 24  |
       | Monitors | Apple monitor 24  | Phones   | Samsung galaxy s6 |
+
+  @SM-04
+  Esquema del escenario: Ver el nombre, precio, descripción e imagen de un producto
+    Dado que selecciono la categoría "<categoria>"
+    Cuando abro "<producto>" desde la lista de productos
+    Entonces veo "<producto>" como nombre del producto
+    Y veo "<precio>" como precio del producto
+    Y veo la descripción y la imagen del producto
+
+    Ejemplos:
+      | categoria | producto         | precio |
+      | Laptops   | Sony vaio i5     | $790   |
