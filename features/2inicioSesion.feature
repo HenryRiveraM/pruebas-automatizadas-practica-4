@@ -48,3 +48,4 @@ Característica: Inicio de sesión en Demoblaze
     Ejemplos:
       | usuario          | clave          |
       |                  | clave-de-prueba |
+      | usuario-de-prueba |                |
