@@ -28,3 +28,8 @@ end
 Entonces('el carrito queda vacío') do
   expect(page).to have_no_css('#tbodyid tr')
 end
+
+Entonces('veo {string} con precio {string} en el carrito') do |producto, precio|
+  fila = find('#tbodyid tr', text: producto)
+  expect(fila).to have_css('td', exact_text: precio)
+end
