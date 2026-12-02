@@ -127,3 +127,4 @@ Característica: Catálogo de productos de Demoblaze
       | categoria | producto          | precio |
       | Phones    | Samsung galaxy s7 | $800   |
       | Phones    | Nexus 6           | $650   |
+      | Phones    | HTC One M9        | $700   |
