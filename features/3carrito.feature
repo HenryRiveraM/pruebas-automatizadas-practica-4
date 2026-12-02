@@ -67,3 +67,20 @@ Característica: Carrito de compras de Demoblaze
       | Phones    | Nokia lumia 1520 | 820    |
       | Phones    | Sony xperia z5   | 320    |
       | Monitors  | ASUS Full HD     | 230    |
+
+  @SM-06
+  Esquema del escenario: Conservar ambos productos y sumar sus precios
+    Dado que abro "Samsung galaxy s6" desde la lista de productos
+    Y agrego el producto al carrito
+    Y regreso a Home
+    Cuando selecciono la categoría "<categoria>"
+    Y abro "<producto>" desde la lista de productos
+    Y agrego el producto al carrito
+    Y abro el carrito
+    Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y veo "<producto>" con precio "<precio>" en el carrito
+    Y el total del carrito es "<total>"
+
+    Ejemplos:
+      | categoria | producto         | precio | total |
+      | Phones    | Nokia lumia 1520 | 820    | 1180  |
