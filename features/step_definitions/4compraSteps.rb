@@ -60,3 +60,9 @@ Entonces('el formulario de compra sigue visible') do
   expect(page).to have_css('#orderModal')
   expect(page).to have_no_css('.sweet-alert.visible')
 end
+
+Entonces('el formulario muestra el total {string}') do |total|
+  within '#orderModal' do
+    expect(page).to have_css('#totalm', exact_text: "Total: #{total}")
+  end
+end

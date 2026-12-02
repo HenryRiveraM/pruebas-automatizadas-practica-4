@@ -49,3 +49,11 @@ Característica: Variantes del proceso de compra
     Y acepto la confirmación de compra y vuelvo al carrito
     Entonces la confirmación muestra "Thank you for your purchase!" con un identificador y un importe de "1150 USD"
     Y el carrito queda vacío
+
+  Escenario: Mostrar el total del carrito en el formulario de compra
+    Dado que agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1150"
+    Cuando abro el formulario "Place Order"
+    Entonces el formulario de compra sigue visible
+    Y el formulario muestra el total "1150"
