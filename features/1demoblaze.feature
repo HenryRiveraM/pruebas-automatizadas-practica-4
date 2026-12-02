@@ -79,3 +79,4 @@ Característica: Catálogo de productos de Demoblaze
       | categoria | producto         | precio |
       | Laptops   | Sony vaio i5     | $790   |
       | Monitors  | Apple monitor 24 | $400   |
+      | Phones    | Nokia lumia 1520 | $820   |
