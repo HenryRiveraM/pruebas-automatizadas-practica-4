@@ -20,3 +20,4 @@ Característica: Variantes del proceso de compra
       | nombre              | tarjeta          |
       |                     | 0000000000000000 |
       | Comprador de prueba |                  |
+      |                     |                  |
