@@ -65,3 +65,4 @@ Característica: Carrito de compras de Demoblaze
     Ejemplos:
       | categoria | producto         | precio |
       | Phones    | Nokia lumia 1520 | 820    |
+      | Phones    | Sony xperia z5   | 320    |
