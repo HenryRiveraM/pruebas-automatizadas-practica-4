@@ -24,3 +24,20 @@ Entonces('la confirmación muestra {string} con un identificador y un importe de
   expect(@detalle_compra).to match(/Id:\s*\d+/)
   expect(@detalle_compra).to match(/Amount:\s*#{Regexp.escape(importe)}(?:\s|$)/)
 end
+
+Cuando('cierro el formulario con {string}') do |boton|
+  within '#orderModal' do
+    find_button(boton, exact: true)
+    page.evaluate_async_script(<<~JS)
+      const done = arguments[0];
+      const modal = document.querySelector('#orderModal');
+      const transitions = modal.getAnimations({ subtree: true });
+      Promise.allSettled(transitions.map(transition => transition.finished)).then(() => done(true));
+    JS
+    click_button(boton, exact: true)
+  end
+end
+
+Entonces('el formulario de compra se oculta') do
+  expect(page).to have_no_css('#orderModal')
+end

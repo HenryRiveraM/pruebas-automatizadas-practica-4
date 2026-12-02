@@ -15,3 +15,10 @@ Característica: Compra de productos en Demoblaze
     Y acepto la confirmación de compra y vuelvo al carrito
     Entonces la confirmación muestra "Thank you for your purchase!" con un identificador y un importe de "360 USD"
     Y el carrito queda vacío
+
+  Escenario: Cancelar una compra desde el formulario
+    Cuando abro el formulario "Place Order"
+    Y cierro el formulario con "Close"
+    Entonces el formulario de compra se oculta
+    Y veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y el total del carrito es "360"
