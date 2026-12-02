@@ -32,3 +32,4 @@ Característica: Carrito de compras de Demoblaze
     Ejemplos:
       | categoria | producto         | precio |
       | Laptops   | Sony vaio i5     | 790    |
+      | Monitors  | Apple monitor 24 | 400    |
