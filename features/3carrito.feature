@@ -52,3 +52,16 @@ Característica: Carrito de compras de Demoblaze
     Entonces veo "Sony vaio i5" con precio "790" en el carrito
     Y no veo "Samsung galaxy s6" en el carrito
     Y el total del carrito es "790"
+
+  @SM-05
+  Esquema del escenario: Confirmar que el producto seleccionado se agrega al carrito
+    Dado que selecciono la categoría "<categoria>"
+    Y abro "<producto>" desde la lista de productos
+    Cuando agrego el producto al carrito
+    Y abro el carrito
+    Entonces veo "<producto>" con precio "<precio>" en el carrito
+    Y el total del carrito es "<precio>"
+
+    Ejemplos:
+      | categoria | producto         | precio |
+      | Phones    | Nokia lumia 1520 | 820    |
