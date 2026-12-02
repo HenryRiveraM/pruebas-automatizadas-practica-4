@@ -80,3 +80,11 @@ Característica: Catálogo de productos de Demoblaze
       | Laptops   | Sony vaio i5     | $790   |
       | Monitors  | Apple monitor 24 | $400   |
       | Phones    | Nokia lumia 1520 | $820   |
+
+  @SM-01
+  Escenario: Abrir un monitor desde la segunda página
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Cuando pulso el botón "Next" del catálogo
+    Y abro "Apple monitor 24" desde la lista de productos
+    Entonces veo "Apple monitor 24" como nombre del producto
+    Y veo "$400" como precio del producto
