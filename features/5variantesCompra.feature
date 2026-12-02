@@ -21,3 +21,19 @@ Característica: Variantes del proceso de compra
       |                     | 0000000000000000 |
       | Comprador de prueba |                  |
       |                     |                  |
+
+  Esquema del escenario: Comprar un producto de la categoría elegida
+    Dado que selecciono la categoría "<categoria>"
+    Y abro "<producto>" desde la lista de productos
+    Y agrego el producto al carrito
+    Y abro el carrito
+    Y veo "<producto>" con precio "<precio>" en el carrito
+    Cuando abro el formulario "Place Order"
+    Y confirmo la compra con datos ficticios
+    Y acepto la confirmación de compra y vuelvo al carrito
+    Entonces la confirmación muestra "Thank you for your purchase!" con un identificador y un importe de "<precio> USD"
+    Y el carrito queda vacío
+
+    Ejemplos:
+      | categoria | producto         | precio |
+      | Phones    | Nexus 6          | 650    |
