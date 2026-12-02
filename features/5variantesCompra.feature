@@ -57,3 +57,14 @@ Característica: Variantes del proceso de compra
     Cuando abro el formulario "Place Order"
     Entonces el formulario de compra sigue visible
     Y el formulario muestra el total "1150"
+
+  Escenario: Cancelar un pedido con dos productos y conservar el total
+    Dado que agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1150"
+    Cuando abro el formulario "Place Order"
+    Y cierro el formulario con "Close"
+    Entonces el formulario de compra se oculta
+    Y veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y veo "Sony vaio i5" con precio "790" en el carrito
+    Y el total del carrito es "1150"
