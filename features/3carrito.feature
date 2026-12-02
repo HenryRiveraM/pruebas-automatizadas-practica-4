@@ -66,3 +66,4 @@ Característica: Carrito de compras de Demoblaze
       | categoria | producto         | precio |
       | Phones    | Nokia lumia 1520 | 820    |
       | Phones    | Sony xperia z5   | 320    |
+      | Monitors  | ASUS Full HD     | 230    |
