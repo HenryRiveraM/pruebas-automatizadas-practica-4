@@ -33,3 +33,12 @@ Característica: Carrito de compras de Demoblaze
       | categoria | producto         | precio |
       | Laptops   | Sony vaio i5     | 790    |
       | Monitors  | Apple monitor 24 | 400    |
+
+  @SM-06
+  Escenario: Sumar los precios de dos productos del carrito
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Cuando agrego "Samsung galaxy s6" y "Sony vaio i5" al carrito
+    Y abro el carrito
+    Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y veo "Sony vaio i5" con precio "790" en el carrito
+    Y el total del carrito es "1150"
