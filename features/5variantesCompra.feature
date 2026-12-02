@@ -38,3 +38,4 @@ Característica: Variantes del proceso de compra
       | categoria | producto         | precio |
       | Phones    | Nexus 6          | 650    |
       | Laptops   | Sony vaio i5     | 790    |
+      | Monitors  | Apple monitor 24 | 400    |
