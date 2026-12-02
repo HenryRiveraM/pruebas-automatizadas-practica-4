@@ -1,3 +1,5 @@
+require 'securerandom'
+
 Cuando('(que )abro el formulario de inicio de sesión') do
   find('#login2').click
 end
@@ -59,6 +61,16 @@ Cuando('envío el formulario con usuario {string} y contraseña {string}') do |u
   within '#logInModal' do
     fill_in 'loginusername', with: usuario
     fill_in 'loginpassword', with: clave
+    @alerta_inicio_sesion = accept_alert do
+      click_button 'Log in'
+    end
+  end
+end
+
+Cuando('envío el formulario con un usuario inexistente') do
+  within '#logInModal' do
+    fill_in 'loginusername', with: "usuario-inexistente-#{SecureRandom.hex(8)}"
+    fill_in 'loginpassword', with: 'clave-de-prueba'
     @alerta_inicio_sesion = accept_alert do
       click_button 'Log in'
     end

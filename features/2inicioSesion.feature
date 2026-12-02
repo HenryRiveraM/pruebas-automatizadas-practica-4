@@ -50,3 +50,10 @@ Característica: Inicio de sesión en Demoblaze
       |                  | clave-de-prueba |
       | usuario-de-prueba |                |
       |                  |                |
+
+  @SM-02 @smoke
+  Escenario: Rechazar el acceso de un usuario inexistente
+    Dado que abro el formulario de inicio de sesión
+    Cuando envío el formulario con un usuario inexistente
+    Entonces aparece la alerta "User does not exist."
+    Y veo "Log in" y no veo "Log out" ni el saludo
