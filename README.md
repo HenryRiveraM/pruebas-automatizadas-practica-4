@@ -121,10 +121,6 @@ Los precios y datos de compra están definidos en `features/support/test_data.rb
 
 Los datos ficticios para el formulario de compra: nombre: `Comprador de prueba`, tarjeta: `0000000000000000`.
 
-## License
-
-MIT License (o el que corresponda para tu organización).
-
 ## Lenguajes y tecnologías
 
 - **Ruby 3.4+** - lenguaje de scripting
