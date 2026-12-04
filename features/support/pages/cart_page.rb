@@ -45,4 +45,22 @@ class CartPage < BasePage
   def empty?
     has_no_css?(ROWS) && has_no_css?(CELLS) && has_no_css?(TOTAL)
   end
+  
+private
+
+  def find_product_row(product)
+    xpath = "//tbody[@id='tbodyid']/tr[td[normalize-space(.)=#{xpath_literal(product)}]]"
+    find(:xpath, xpath)
+  end
+
+  # Construye un literal XPath seguro incluso si el texto contiene comillas.
+  def xpath_literal(value)
+    value = value.to_s
+
+    return "'#{value}'" unless value.include?("'")
+    return %("#{value}") unless value.include?('"')
+
+    parts = value.split("'")
+    "concat(#{parts.map { |part| "'#{part}'" }.join(%q{, "'", })})"
+  end
 end
