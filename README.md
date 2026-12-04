@@ -1,5 +1,13 @@
 # Demoblaze Smoke Test
 
+![BDD](https://img.shields.io/badge/BDD-Cucumber-green)
+![Gherkin](https://img.shields.io/badge/Gherkin-Feature%20Files-orange)
+![Ruby](https://img.shields.io/badge/Ruby-3.4%2B-red)
+![Cucumber](https://img.shields.io/badge/Cucumber-12-green)
+![Capybara](https://img.shields.io/badge/Capybara-3.40-blue)
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-brightgreen)
+![Git](https://img.shields.io/badge/Git-Version%20Control-orange)
+
 Suite de 60 casos BDD en español. Cucumber ejecuta los pasos escritos en Ruby y Capybara maneja Chrome mediante Selenium.
 
 | Área | Escenarios |
