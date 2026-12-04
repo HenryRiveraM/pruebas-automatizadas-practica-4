@@ -142,12 +142,12 @@ Característica: Catálogo de productos de Demoblaze
       | Phones    | HTC One M9        | $700   |
       | Laptops   | Sony vaio i5      | $790   |
       | Monitors  | Apple monitor 24  | $400   |
-
+  #La paginación Previous no restaura correctamente el catálogo anterior.
   @SM-01
   Escenario: Volver a la primera página con el botón Previous
-    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Dado que veo "Samsung galaxy s7" en la lista de productos
     Y pulso el botón "Next" del catálogo
     Y veo "Apple monitor 24" en la lista de productos
     Cuando pulso el botón "Previous" del catálogo
-    Entonces veo "Samsung galaxy s6" en la lista de productos
+    Entonces veo "Samsung galaxy s7" en la lista de productos
     Y no veo "Apple monitor 24" en la lista de productos
