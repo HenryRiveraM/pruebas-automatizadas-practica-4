@@ -25,52 +25,39 @@ Suite de 60 casos BDD en español. Cucumber ejecuta los pasos escritos en Ruby y
 
 Cada fila de `Ejemplos` se ejecuta como un caso independiente. El avance conserva como observaciones exploratorias el comportamiento de `Previous` y de **Atrás** tras cerrar sesión.
 
-## Preparar el entorno
-
-Usa Ruby 3.4 o superior, Bundler, Google Chrome y conexión a internet. Selenium Manager obtiene el ChromeDriver compatible si hace falta.
-
-Desde la raíz del proyecto, instala las dependencias.
-
-```sh
-bundle install
-```
-
-## Ejecutar los 60 casos
-
-Usa una cuenta existente de DemoBlaze. En zsh, el segundo comando solicita la contraseña sin mostrarla en pantalla. Chrome se abre durante la ejecución.
-
-```zsh
-read 'DEMOBLAZE_USER?Usuario de Demoblaze: '
-read -s 'DEMOBLAZE_PASSWORD?Contraseña de Demoblaze: '
-echo
-DEMOBLAZE_USER="$DEMOBLAZE_USER" DEMOBLAZE_PASSWORD="$DEMOBLAZE_PASSWORD" bundle exec cucumber --publish-quiet
-unset DEMOBLAZE_USER DEMOBLAZE_PASSWORD
-```
-
-Para generar un reporte HTML de los 60 casos sin abrir una ventana, crea la carpeta con `mkdir -p reports`, antepone `HEADLESS=1` al comando que ejecuta Cucumber y añade `--format pretty --format html --out reports/smoke.html`. Abre `reports/smoke.html` al terminar.
-
-## Ejecutar los 54 casos sin credenciales
-
-```sh
-bundle exec cucumber -p smoke
-```
-
-Para ejecutar solo los once casos de sesión, usa el comando con credenciales y añade `-p sesion`.
-
 ## Perfiles de ejecución
 
-Los perfiles se definen en `cucumber.yml` y se activan con `-p <nombre>`.
+Los perfiles se definen en `cucumber.yml` y se activan con `-p <nombre>`:
 
 | Perfil | Qué hace |
 | --- | --- |
-| *(sin perfil)* | Los 60 escenarios (11 necesitan credenciales) |
+| *(sin perfil)* | Los 60 escenarios (11 necesitan DEMOBLAZE_USER / DEMOBLAZE_PASSWORD) |
 | `-p smoke` | Los 54 escenarios etiquetados `@smoke`, sin credenciales |
-| `-p sesion` | Solo los 11 escenarios `@inicio_sesion` (requieren `DEMOBLAZE_USER` / `DEMOBLAZE_PASSWORD`) |
+| `-p sesion` | Solo los 11 escenarios `@inicio_sesion` (requieren credenciales) |
 | `-p headless` | Todo sin abrir ventana de Chrome (`HEADLESS=1`) |
 | `-p evidence` | Además guarda una captura después de cada paso (`EVIDENCE=1`) |
 | `-p reporte` | Todo con reporte HTML en `reports/suite.html` |
 
 Los perfiles se pueden combinar: `bundle exec cucumber -p smoke -p headless -p reporte`.
+
+### Ejemplos de uso
+
+```sh
+# Ejecutar los 54 casos sin credenciales (recomendado)
+bundle exec cucumber -p smoke
+
+# Ejecutar solo los 11 casos de sesión (requiere credenciales)
+bundle exec cucumber -p sesion -p reporte
+
+# Ejecutar todo sin ventana visible
+bundle exec cucumber -p smoke -p headless
+
+# Generar reporte HTML al terminar
+bundle exec cucumber -p smoke -p headless -p reporte
+
+# Captura después de cada paso
+bundle exec cucumber -p smoke -p evidence
+```
 
 ## Estructura del proyecto
 
@@ -82,7 +69,7 @@ features/
   support/
     env.rb                       Capybara + Chrome (headless opcional)
     hooks.rb                     BeforeAll/AfterAll, Before/After y AfterStep
-    test_data.rb                 Precios y datos ficticios (no se leen de la UI)
+    test_data.rb                 Precios y datos de compra (no se leen de la UI)
     world_pages.rb               Expone los Page Objects a los steps
     pages/
       base_page.rb               Clase base (DSL de Capybara + matchers)
@@ -94,12 +81,10 @@ features/
 
 ## Capturas y evidencia
 
-- `After` guarda una captura de **cada** escenario en `reports/screenshots/<feature>/<línea>_<escenario>/` y la adjunta al reporte HTML.
+- `After` guarda una captura de **cada** escenario en `reports/screenshots/<feature>/` y la adjunta al reporte HTML.
 - `AfterStep` con `-p evidence` añade `paso_01.png`, `paso_02.png`, … dentro de la misma carpeta.
 - `AfterAll` imprime el resumen en consola y lo escribe en `reports/resumen.txt`.
 - La carpeta `reports/` está en `.gitignore`: no se versiona.
-
-Para dejar de adjuntar capturas, no uses `-p reporte` ni `-p evidence` con `--format html`; las capturas siempre se guardan en disco pero solo se adjuntan si hay un formatter que las muestre.
 
 ## Modo sin ventana (CI)
 
@@ -109,3 +94,33 @@ bundle exec cucumber -p smoke -p headless -p reporte
 
 Abre `reports/suite.html` al terminar.
 
+## Page Objects
+
+Los steps **delegan** en los Page Objects, manteniendo el texto Gherkin idéntico:
+
+| Página | Responsabilidad |
+| --- | --- |
+| `HomePage` | Catálogo, categorías, ficha de producto, `add_to_cart` |
+| `LoginPage` | Modal de login, credenciales, alertas, saludo |
+| `CartPage` | Tabla del carrito, totales, borrado de filas |
+| `OrderPage` | Formulario de compra, confirmación, cierre |
+
+## Datos de prueba
+
+Los precios y datos de compra están definidos en `features/support/test_data.rb` **fuera de la UI**, por lo que si la aplicación mostrara un precio incorrecto, la prueba lo detecta:
+
+- Samsung galaxy s6 → 360
+- Sony vaio i5 → 790
+- Apple monitor 24 → 400
+- Nokia lumia 1520 → 820
+- Sony xperia z5 → 320
+- HTC One M9 → 700
+- ASUS Full HD → 230
+- Samsung galaxy s7 → 800
+- Nexus 6 → 650
+
+Los datos ficticios para el formulario de compra: nombre: `Comprador de prueba`, tarjeta: `0000000000000000`.
+
+## License
+
+MIT License (o el que corresponda para tu organización).
