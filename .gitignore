@@ -5,6 +5,9 @@
 # Reportes, capturas y evidencia generados por la suite
 /reports/
 
+# Presentación de la práctica
+/presentacion/
+
 # Ruby
 *.gem
 *.rbc

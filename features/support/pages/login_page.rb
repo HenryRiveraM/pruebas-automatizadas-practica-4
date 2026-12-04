@@ -2,7 +2,7 @@ require 'securerandom'
 require_relative 'base_page'
 require_relative '../test_data'
 
-# Modal de inicio de sesion y estado de sesion en la barra superior
+# Modal de inicio de sesión y estado de la sesión en la barra superior.
 class LoginPage < BasePage
   MODAL = '#logInModal'.freeze
   USER_FIELD = 'loginusername'.freeze
@@ -21,7 +21,7 @@ class LoginPage < BasePage
     end
   end
 
-  # Devuelve el texto de la alerta que aparece al enviar credenciales invalidas
+  # Envía credenciales inválidas y devuelve el texto de la alerta que devuelve la app.
   def submit_with_alert(user, password)
     within MODAL do
       fill_in USER_FIELD, with: user
@@ -44,10 +44,6 @@ class LoginPage < BasePage
     submit_with_alert("usuario-inexistente-#{SecureRandom.hex(8)}", 'clave-de-prueba')
   end
 
-  def submit_empty_fields
-    submit_with_alert('', '')
-  end
-
   def has_welcome?(greeting, user, link)
     has_css?('#nameofuser', exact_text: "#{greeting} #{user}") && has_link?(link, exact: true)
   end
@@ -56,11 +52,17 @@ class LoginPage < BasePage
     has_no_css?('#nameofuser')
   end
 
+  # El formulario está completo y ambos campos llegan limpios, sin datos precargados.
+  # find_field busca por id/nombre, igual que has_field?; find lo interpretaría como CSS.
   def has_form_fields?
     within MODAL do
-      has_field?(USER_FIELD, type: 'text') &&
-        has_field?(PASSWORD_FIELD, type: 'password') &&
-        has_button?(SUBMIT_BUTTON, exact: true)
+      tiene_usuario = has_field?(USER_FIELD, type: 'text')
+      tiene_clave = has_field?(PASSWORD_FIELD, type: 'password')
+      tiene_boton = has_button?(SUBMIT_BUTTON, exact: true)
+      usuario_vacio = tiene_usuario && find_field(USER_FIELD).value.strip.empty?
+      clave_vacia = tiene_clave && find_field(PASSWORD_FIELD).value.strip.empty?
+
+      tiene_usuario && tiene_clave && tiene_boton && usuario_vacio && clave_vacia
     end
   end
 

@@ -27,6 +27,7 @@ Entonces('el carrito queda vacío') do
 end
 
 Entonces('veo {string} con precio {string} en el carrito') do |producto, precio|
+  TestData.verificar_precio(producto, precio)
   expect(cart_page).to have_product_with_price(producto, precio)
 end
 
