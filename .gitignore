@@ -1,3 +1,25 @@
+# Dependencias
 /.bundle/
-/reports/
 /vendor/bundle/
+
+# Reportes, capturas y evidencia generados por la suite
+/reports/
+
+# Ruby
+*.gem
+*.rbc
+/.config
+/coverage/
+/tmp/
+/pkg/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*.swo

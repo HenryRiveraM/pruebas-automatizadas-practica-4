@@ -1,51 +1,39 @@
 Cuando('agrego el producto al carrito') do
-  accept_alert(/\AProduct added\.?\z/) do
-    click_link('Add to cart', exact: true)
-  end
+  home_page.add_to_cart_from_detail
 end
 
 Cuando('abro el carrito') do
-  click_link('Cart', exact: true)
+  cart_page.open
 end
 
 Entonces('veo el título de productos del carrito') do
-  expect(page).to have_css('h2', exact_text: 'Products')
+  expect(cart_page).to have_title
 end
 
 Entonces('veo {string} en el carrito') do |product|
-  expect(page).to have_css('#tbodyid td', exact_text: product)
+  expect(cart_page).to have_product(product)
 end
 
 Entonces('el total del carrito es {string}') do |total|
-  expect(page).to have_css('#totalp', exact_text: total)
+  expect(cart_page).to have_total(total)
 end
 
 Cuando('elimino {string} del carrito') do |product|
-  row = find('#tbodyid tr', text: product)
-  row.click_link('Delete', exact: true)
+  cart_page.delete(product)
 end
 
 Entonces('el carrito queda vacío') do
-  expect(page).to have_no_css('#tbodyid tr')
+  expect(cart_page).to be_empty
 end
 
 Entonces('veo {string} con precio {string} en el carrito') do |producto, precio|
-  fila = find('#tbodyid tr', text: producto)
-  expect(fila).to have_css('td', exact_text: precio)
+  expect(cart_page).to have_product_with_price(producto, precio)
 end
 
 Cuando('(que )agrego {string} y {string} al carrito') do |primero, segundo|
-  [primero, segundo].each do |producto|
-    visit '/index.html'
-    within '#tbodyid' do
-      click_link(producto, exact: true)
-    end
-    accept_alert(/\AProduct added\.?\z/) do
-      click_link('Add to cart', exact: true)
-    end
-  end
+  home_page.add_products_to_cart(primero, segundo)
 end
 
 Entonces('no veo {string} en el carrito') do |producto|
-  expect(page).to have_no_css('#tbodyid td', exact_text: producto)
+  expect(cart_page).to have_no_product(producto)
 end
