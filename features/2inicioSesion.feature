@@ -5,22 +5,25 @@ Característica: Inicio de sesión en Demoblaze
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
 
+  @SM-02
   Escenario: Iniciar sesión con credenciales válidas
     Cuando abro el formulario de inicio de sesión
     Y inicio sesión con mi usuario y contraseña correctos
     Entonces veo "Welcome" seguido de mi nombre de usuario y el enlace "Log out"
 
+  @SM-02
   Escenario: Rechazar una contraseña incorrecta
     Cuando abro el formulario de inicio de sesión
     Y intento iniciar sesión con mi usuario y una contraseña incorrecta
     Entonces aparece la alerta "Wrong password."
     Y veo "Log in" y no veo "Log out" ni el saludo
 
-  @smoke
+  @SM-02 @smoke
   Escenario: Mostrar el formulario de inicio de sesión
     Cuando abro el formulario de inicio de sesión
     Entonces veo los campos de usuario y contraseña del formulario
 
+  @SM-02
   Escenario: Mantener la sesión al navegar al carrito
     Dado que abro el formulario de inicio de sesión
     Y inicio sesión con mi usuario y contraseña correctos
@@ -29,6 +32,7 @@ Característica: Inicio de sesión en Demoblaze
     Entonces veo el título de productos del carrito
     Y veo "Welcome" seguido de mi nombre de usuario y el enlace "Log out"
 
+  @SM-08
   Escenario: Cerrar sesión y seguir como visitante después de recargar
     Dado que abro el formulario de inicio de sesión
     Y inicio sesión con mi usuario y contraseña correctos

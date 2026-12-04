@@ -5,6 +5,7 @@ Característica: Carrito de compras de Demoblaze
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
 
+  @SM-05
   Escenario: Agregar un teléfono al carrito
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Y agrego el producto al carrito
@@ -12,6 +13,7 @@ Característica: Carrito de compras de Demoblaze
     Entonces veo "Samsung galaxy s6" en el carrito
     Y el total del carrito es "360"
 
+  @SM-06
   Escenario: Eliminar el único producto del carrito
     Dado que abro "Samsung galaxy s6" desde la lista de productos
     Y agrego el producto al carrito

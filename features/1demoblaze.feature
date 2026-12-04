@@ -8,44 +8,52 @@ Característica: Catálogo de productos de Demoblaze
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
 
+  @SM-01
   Escenario: Ver el catálogo de productos
     Cuando abro el catálogo desde "PRODUCT STORE"
     Entonces veo las categorías "Phones", "Laptops" y "Monitors"
     Y veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-03
   Escenario: Filtrar por laptops
     Dado que veo "Samsung galaxy s6" en la lista de productos
     Cuando selecciono la categoría "Laptops"
     Entonces veo "Sony vaio i5" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-04
   Escenario: Ver la ficha y el precio de un producto
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Entonces veo "Samsung galaxy s6" como nombre del producto
     Y veo "$360" como precio del producto
 
+  @SM-03
   Escenario: Filtrar por teléfonos
     Dado que veo "Sony vaio i5" en la lista de productos
     Cuando selecciono la categoría "Phones"
     Entonces no veo "Sony vaio i5" en la lista de productos
     Y veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-03
   Escenario: Filtrar por monitores
     Cuando selecciono la categoría "Monitors"
     Entonces veo "Apple monitor 24" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-01
   Escenario: Avanzar a la siguiente página del catálogo
     Dado que veo "Samsung galaxy s6" en la lista de productos
     Cuando pulso el botón "Next" del catálogo
     Entonces veo "Apple monitor 24" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-04
   Escenario: Verificar que el precio del catálogo coincida con el de la ficha
     Dado que veo "$360" como precio de "Samsung galaxy s6" en el catálogo
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Entonces veo "$360" como precio del producto
 
+  @SM-01
   Escenario: Restablecer el catálogo desde Home
     Dado que selecciono la categoría "Monitors"
     Y veo "Apple monitor 24" en la lista de productos
