@@ -1,6 +1,7 @@
 require 'securerandom'
 require_relative 'base_page'
 require_relative '../test_data'
+require_relative '../test_user'
 
 # Modal de inicio de sesión y estado de la sesión en la barra superior.
 class LoginPage < BasePage
@@ -33,15 +34,18 @@ class LoginPage < BasePage
   end
 
   def submit_correct_credentials
-    submit_with(ENV.fetch('DEMOBLAZE_USER'), ENV.fetch('DEMOBLAZE_PASSWORD'))
+    submit_with(TestUser.user, TestUser.password)
   end
 
   def submit_wrong_password
-    submit_with_alert(ENV.fetch('DEMOBLAZE_USER'), TestData::CLAVE_INCORRECTA)
+    submit_with_alert(TestUser.user, TestData::CLAVE_INCORRECTA)
   end
 
-  def submit_unknown_user
-    submit_with_alert("usuario-inexistente-#{SecureRandom.hex(8)}", 'clave-de-prueba')
+  # Registra la cuenta de prueba (Sign up) si no se definieron DEMOBLAZE_USER y
+  # DEMOBLAZE_PASSWORD. Lo invoca el hook Before de los escenarios que la necesitan,
+  # antes de que el escenario abra su propio Chrome; solo ocurre una vez por corrida.
+  def asegurar_cuenta
+    TestUser.ensure_registered! { |user, password| registrar(user, password) }
   end
 
   def has_welcome?(greeting, user, link)
@@ -84,5 +88,27 @@ class LoginPage < BasePage
 
   def has_no_logout_link?
     has_no_link?('Log out', exact: true)
+  end
+
+  private
+
+  def registrar(user, password)
+    visit '/index.html'
+    find('#signin2').click
+    mensaje = nil
+    within '#signInModal' do
+      fill_in 'sign-username', with: user
+      fill_in 'sign-password', with: password
+      escrito = [find_field('sign-username').value, find_field('sign-password').value]
+      unless escrito == [user, password]
+        raise "El formulario de registro no conservó lo escrito (usuario: #{escrito[0].inspect}, clave vacía: #{escrito[1].to_s.empty?})"
+      end
+
+      mensaje = aceptando_alerta { click_button 'Sign up', exact: true }
+    end
+    raise "No se pudo registrar la cuenta de prueba: #{mensaje.inspect}" unless mensaje == 'Sign up successful.'
+  ensure
+    # Cierra este Chrome: el escenario abrirá uno limpio al visitar la página de inicio.
+    Capybara.current_session.quit
   end
 end

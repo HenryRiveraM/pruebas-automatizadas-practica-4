@@ -79,6 +79,11 @@ class HomePage < BasePage
     !find('#imgp img')[:src].to_s.strip.empty?
   end
 
+  # Texto de la descripción de la ficha (espera a que llegue con contenido real).
+  def description_text
+    find('#more-information p', text: /\S/).text
+  end
+
   # Añade el producto que se está viendo en la ficha y acepta la alerta de confirmación.
   def add_to_cart_from_detail
     aceptando_alerta(/\AProduct added\.?\z/) do

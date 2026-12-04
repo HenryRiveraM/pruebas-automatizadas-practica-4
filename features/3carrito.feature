@@ -5,6 +5,7 @@ Característica: Carrito de compras de Demoblaze
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
 
+  @SM-05
   Escenario: Agregar un teléfono al carrito
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Y agrego el producto al carrito
@@ -12,6 +13,7 @@ Característica: Carrito de compras de Demoblaze
     Entonces veo "Samsung galaxy s6" en el carrito
     Y el total del carrito es "360"
 
+  @SM-06
   Escenario: Eliminar el único producto del carrito
     Dado que abro "Samsung galaxy s6" desde la lista de productos
     Y agrego el producto al carrito
@@ -108,3 +110,21 @@ Característica: Carrito de compras de Demoblaze
     Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
     Y veo "Sony vaio i5" con precio "790" en el carrito
     Y el total del carrito es "1150"
+
+  @SM-06
+  Escenario: Eliminar un producto y conservar los otros dos
+    Dado que agrego "Samsung galaxy s6", "Sony vaio i5" y "Nokia lumia 1520" al carrito
+    Y abro el carrito
+    Y el total del carrito es "1970"
+    Cuando elimino "Sony vaio i5" del carrito
+    Entonces veo "Samsung galaxy s6" con precio "360" en el carrito
+    Y veo "Nokia lumia 1520" con precio "820" en el carrito
+    Y no veo "Sony vaio i5" en el carrito
+    Y el total del carrito es "1180"
+
+  @SM-06
+  Escenario: Agregar dos veces el mismo producto
+    Dado que agrego "Samsung galaxy s6" y "Samsung galaxy s6" al carrito
+    Y abro el carrito
+    Entonces veo "Samsung galaxy s6" en el carrito
+    Y el total del carrito es "720"

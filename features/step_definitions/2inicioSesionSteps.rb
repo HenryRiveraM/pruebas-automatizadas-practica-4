@@ -11,7 +11,7 @@ Cuando('intento iniciar sesión con mi usuario y una contraseña incorrecta') do
 end
 
 Entonces('veo {string} seguido de mi nombre de usuario y el enlace {string}') do |saludo, enlace|
-  expect(login_page).to have_welcome(saludo, ENV.fetch('DEMOBLAZE_USER'), enlace)
+  expect(login_page).to have_welcome(saludo, TestUser.user, enlace)
 end
 
 Entonces('aparece la alerta {string}') do |mensaje|

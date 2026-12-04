@@ -8,44 +8,52 @@ Característica: Catálogo de productos de Demoblaze
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
 
+  @SM-01
   Escenario: Ver el catálogo de productos
     Cuando abro el catálogo desde "PRODUCT STORE"
     Entonces veo las categorías "Phones", "Laptops" y "Monitors"
     Y veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-03
   Escenario: Filtrar por laptops
     Dado que veo "Samsung galaxy s6" en la lista de productos
     Cuando selecciono la categoría "Laptops"
     Entonces veo "Sony vaio i5" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-04
   Escenario: Ver la ficha y el precio de un producto
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Entonces veo "Samsung galaxy s6" como nombre del producto
     Y veo "$360" como precio del producto
 
+  @SM-03
   Escenario: Filtrar por teléfonos
     Dado que veo "Sony vaio i5" en la lista de productos
     Cuando selecciono la categoría "Phones"
     Entonces no veo "Sony vaio i5" en la lista de productos
     Y veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-03
   Escenario: Filtrar por monitores
     Cuando selecciono la categoría "Monitors"
     Entonces veo "Apple monitor 24" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-01
   Escenario: Avanzar a la siguiente página del catálogo
     Dado que veo "Samsung galaxy s6" en la lista de productos
     Cuando pulso el botón "Next" del catálogo
     Entonces veo "Apple monitor 24" en la lista de productos
     Y no veo "Samsung galaxy s6" en la lista de productos
 
+  @SM-04
   Escenario: Verificar que el precio del catálogo coincida con el de la ficha
     Dado que veo "$360" como precio de "Samsung galaxy s6" en el catálogo
     Cuando abro "Samsung galaxy s6" desde la lista de productos
     Entonces veo "$360" como precio del producto
 
+  @SM-01
   Escenario: Restablecer el catálogo desde Home
     Dado que selecciono la categoría "Monitors"
     Y veo "Apple monitor 24" en la lista de productos
@@ -80,6 +88,10 @@ Característica: Catálogo de productos de Demoblaze
       | Laptops   | Sony vaio i5     | $790   |
       | Monitors  | Apple monitor 24 | $400   |
       | Phones    | Nokia lumia 1520 | $820   |
+      | Phones    | Nexus 6          | $650   |
+      | Phones    | HTC One M9       | $700   |
+      | Phones    | Sony xperia z5   | $320   |
+      | Monitors  | ASUS Full HD     | $230   |
 
   @SM-01
   Escenario: Abrir un monitor desde la segunda página
@@ -130,3 +142,12 @@ Característica: Catálogo de productos de Demoblaze
       | Phones    | HTC One M9        | $700   |
       | Laptops   | Sony vaio i5      | $790   |
       | Monitors  | Apple monitor 24  | $400   |
+
+  @SM-01
+  Escenario: Volver a la primera página con el botón Previous
+    Dado que veo "Samsung galaxy s6" en la lista de productos
+    Y pulso el botón "Next" del catálogo
+    Y veo "Apple monitor 24" en la lista de productos
+    Cuando pulso el botón "Previous" del catálogo
+    Entonces veo "Samsung galaxy s6" en la lista de productos
+    Y no veo "Apple monitor 24" en la lista de productos

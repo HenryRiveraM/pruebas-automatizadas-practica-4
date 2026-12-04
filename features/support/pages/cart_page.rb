@@ -15,7 +15,8 @@ class CartPage < BasePage
     visit '/cart.html'
   end
 
-  def has_title?
+  # No se llama has_title?: el matcher have_title de Capybara exige un argumento y lo tapa.
+  def has_products_heading?
     has_css?('h2', exact_text: 'Products')
   end
 
