@@ -25,8 +25,15 @@ module TestUser
     def ensure_registered!
       return if provided? || @registered
 
-      yield user, password
-      @registered = true
+      raise @error if @error # ya falló una vez: no repetir el intento en cada escenario
+
+      begin
+        yield user, password
+        @registered = true
+      rescue StandardError => e
+        @error = e
+        raise
+      end
     end
 
     private

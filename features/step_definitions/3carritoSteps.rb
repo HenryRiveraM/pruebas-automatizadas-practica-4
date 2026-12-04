@@ -2,12 +2,12 @@ Cuando('agrego el producto al carrito') do
   home_page.add_to_cart_from_detail
 end
 
-Cuando('abro el carrito') do
+Cuando('(que )abro el carrito') do
   cart_page.open
 end
 
 Entonces('veo el título de productos del carrito') do
-  expect(cart_page).to have_title
+  expect(cart_page).to have_products_heading
 end
 
 Entonces('veo {string} en el carrito') do |product|
@@ -37,4 +37,8 @@ end
 
 Entonces('no veo {string} en el carrito') do |producto|
   expect(cart_page).to have_no_product(producto)
+end
+
+Cuando('(que )agrego {string}, {string} y {string} al carrito') do |primero, segundo, tercero|
+  home_page.add_products_to_cart(primero, segundo, tercero)
 end

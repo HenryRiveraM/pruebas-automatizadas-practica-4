@@ -34,24 +34,18 @@ class LoginPage < BasePage
   end
 
   def submit_correct_credentials
-    asegurar_cuenta
     submit_with(TestUser.user, TestUser.password)
   end
 
   def submit_wrong_password
-    asegurar_cuenta
     submit_with_alert(TestUser.user, TestData::CLAVE_INCORRECTA)
   end
 
-  # Registra la cuenta de prueba (Sign up) en una sesión de Chrome aparte, para no
-  # tocar el formulario que el escenario ya tenga abierto. Solo ocurre una vez por
-  # corrida y solo si no se definieron DEMOBLAZE_USER y DEMOBLAZE_PASSWORD.
+  # Registra la cuenta de prueba (Sign up) si no se definieron DEMOBLAZE_USER y
+  # DEMOBLAZE_PASSWORD. Lo invoca el hook Before de los escenarios que la necesitan,
+  # antes de que el escenario abra su propio Chrome; solo ocurre una vez por corrida.
   def asegurar_cuenta
     TestUser.ensure_registered! { |user, password| registrar(user, password) }
-  end
-
-  def submit_unknown_user
-    submit_with_alert("usuario-inexistente-#{SecureRandom.hex(8)}", 'clave-de-prueba')
   end
 
   def has_welcome?(greeting, user, link)
@@ -99,22 +93,22 @@ class LoginPage < BasePage
   private
 
   def registrar(user, password)
-    Capybara.using_session(:registro) do
-      begin
-        visit '/index.html'
-        find('#signin2').click
-        mensaje = nil
-        within '#signInModal' do
-          fill_in 'sign-username', with: user
-          fill_in 'sign-password', with: password
-          mensaje = aceptando_alerta { click_button 'Sign up', exact: true }
-        end
-        return if mensaje == 'Sign up successful.'
-
-        raise "No se pudo registrar la cuenta de prueba: #{mensaje.inspect}"
-      ensure
-        Capybara.current_session.quit
+    visit '/index.html'
+    find('#signin2').click
+    mensaje = nil
+    within '#signInModal' do
+      fill_in 'sign-username', with: user
+      fill_in 'sign-password', with: password
+      escrito = [find_field('sign-username').value, find_field('sign-password').value]
+      unless escrito == [user, password]
+        raise "El formulario de registro no conservó lo escrito (usuario: #{escrito[0].inspect}, clave vacía: #{escrito[1].to_s.empty?})"
       end
+
+      mensaje = aceptando_alerta { click_button 'Sign up', exact: true }
     end
+    raise "No se pudo registrar la cuenta de prueba: #{mensaje.inspect}" unless mensaje == 'Sign up successful.'
+  ensure
+    # Cierra este Chrome: el escenario abrirá uno limpio al visitar la página de inicio.
+    Capybara.current_session.quit
   end
 end
