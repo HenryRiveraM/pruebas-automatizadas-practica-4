@@ -2,9 +2,10 @@
 #   bundle exec cucumber features/1demoblaze.feature
 #   bundle exec cucumber --format html --out reports/reporte.html
 #
-#   (sin perfil)   -> los 60 escenarios (11 necesitan DEMOBLAZE_USER / DEMOBLAZE_PASSWORD)
+#   (sin perfil)   -> los 60 escenarios (sin DEMOBLAZE_USER / DEMOBLAZE_PASSWORD se registra
+#                     una cuenta aleatoria con Sign up la primera vez que hace falta)
 #   -p smoke       -> los 54 escenarios @smoke, sin credenciales
-#   -p sesion      -> solo los 11 escenarios @inicio_sesion (requieren credenciales)
+#   -p sesion      -> solo los 11 escenarios @inicio_sesion (cuenta propia o generada)
 #   -p headless    -> todo sin abrir ventana de Chrome (HEADLESS=1)
 #   -p evidence    -> captura ademas despues de cada paso (EVIDENCE=1)
 #   -p reporte     -> todo con reporte HTML en reports/suite.html

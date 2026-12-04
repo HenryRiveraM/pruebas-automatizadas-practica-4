@@ -1,5 +1,13 @@
 # Demoblaze Smoke Test
 
+![BDD](https://img.shields.io/badge/BDD-Cucumber-green)
+![Gherkin](https://img.shields.io/badge/Gherkin-Feature%20Files-orange)
+![Ruby](https://img.shields.io/badge/Ruby-3.4%2B-red)
+![Cucumber](https://img.shields.io/badge/Cucumber-12-green)
+![Capybara](https://img.shields.io/badge/Capybara-3.40-blue)
+![Selenium](https://img.shields.io/badge/Selenium-WebDriver-brightgreen)
+![Git](https://img.shields.io/badge/Git-Version%20Control-orange)
+
 Suite de 60 casos BDD en español. Cucumber ejecuta los pasos escritos en Ruby y Capybara maneja Chrome mediante Selenium.
 
 | Área | Escenarios |
@@ -25,15 +33,36 @@ Suite de 60 casos BDD en español. Cucumber ejecuta los pasos escritos en Ruby y
 
 Cada fila de `Ejemplos` se ejecuta como un caso independiente. El avance conserva como observaciones exploratorias el comportamiento de `Previous` y de **Atrás** tras cerrar sesión.
 
+## Instalación y credenciales
+
+```sh
+bundle install        # requiere Ruby 3.4+ y Google Chrome (Selenium Manager descarga el driver)
+bundle exec cucumber  # los 60 escenarios
+```
+
+Los escenarios de inicio de sesión necesitan una cuenta. Hay dos opciones:
+
+- **No hacer nada (por defecto):** la primera vez que un escenario necesita credenciales, la suite registra una cuenta aleatoria (`qa_xxxxxxxxxxxx`) con *Sign up* en una sesión de Chrome aparte y la reutiliza durante toda la corrida. Se crea una cuenta nueva en cada ejecución.
+- **Usar una cuenta propia:** define `DEMOBLAZE_USER` y `DEMOBLAZE_PASSWORD` antes de ejecutar (por ejemplo `DEMOBLAZE_USER=mi_usuario DEMOBLAZE_PASSWORD=mi_clave bundle exec cucumber -p sesion`). Si ambas existen, no se registra nada.
+
+## Ejecutar por tarjeta de Trello
+
+Todos los escenarios llevan una etiqueta `@SM-01` … `@SM-08`:
+
+```sh
+bundle exec cucumber --tags @SM-03
+bundle exec cucumber --tags "@SM-02 or @SM-08" -p reporte
+```
+
 ## Perfiles de ejecución
 
 Los perfiles se definen en `cucumber.yml` y se activan con `-p <nombre>`:
 
 | Perfil | Qué hace |
 | --- | --- |
-| *(sin perfil)* | Los 60 escenarios (11 necesitan DEMOBLAZE_USER / DEMOBLAZE_PASSWORD) |
+| *(sin perfil)* | Los 60 escenarios, sin configurar nada |
 | `-p smoke` | Los 54 escenarios etiquetados `@smoke`, sin credenciales |
-| `-p sesion` | Solo los 11 escenarios `@inicio_sesion` (requieren credenciales) |
+| `-p sesion` | Solo los 11 escenarios `@inicio_sesion` |
 | `-p headless` | Todo sin abrir ventana de Chrome (`HEADLESS=1`) |
 | `-p evidence` | Además guarda una captura después de cada paso (`EVIDENCE=1`) |
 | `-p reporte` | Todo con reporte HTML en `reports/suite.html` |
@@ -43,10 +72,10 @@ Los perfiles se pueden combinar: `bundle exec cucumber -p smoke -p headless -p r
 ### Ejemplos de uso
 
 ```sh
-# Ejecutar los 54 casos sin credenciales (recomendado)
+# Ejecutar los 54 casos @smoke (recomendado)
 bundle exec cucumber -p smoke
 
-# Ejecutar solo los 11 casos de sesión (requiere credenciales)
+# Ejecutar solo los 11 casos de sesión
 bundle exec cucumber -p sesion -p reporte
 
 # Ejecutar todo sin ventana visible
@@ -70,6 +99,7 @@ features/
     env.rb                       Capybara + Chrome (headless opcional)
     hooks.rb                     BeforeAll/AfterAll, Before/After y AfterStep
     test_data.rb                 Precios y datos de compra (no se leen de la UI)
+    test_user.rb                 Cuenta de prueba: variables de entorno o registro automático
     world_pages.rb               Expone los Page Objects a los steps
     pages/
       base_page.rb               Clase base (DSL de Capybara + matchers)
