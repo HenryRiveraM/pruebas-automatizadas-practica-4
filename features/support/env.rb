@@ -32,6 +32,8 @@ Capybara.register_driver :chrome_testing do |app|
   # Evita que Chrome pida permisos que rompen los alerts de Demoblaze
   options.add_argument('--disable-notifications')
   options.add_argument('--disable-popup-blocking')
+  # Devuelve el control al llegar el DOM, sin esperar imágenes lentas (evita Net::ReadTimeout).
+  options.page_load_strategy = 'eager'
 
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end

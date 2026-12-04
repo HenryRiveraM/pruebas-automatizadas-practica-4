@@ -7,7 +7,7 @@ Cuando('(que )abro el carrito') do
 end
 
 Entonces('veo el título de productos del carrito') do
-  expect(cart_page).to have_title
+  expect(cart_page).to have_products_heading
 end
 
 Entonces('veo {string} en el carrito') do |product|

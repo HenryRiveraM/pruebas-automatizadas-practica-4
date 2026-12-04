@@ -6,9 +6,8 @@ Cuando('envío el registro con un usuario nuevo') do
   self.ultima_alerta = signup_page.submit_new_user
 end
 
-# Garantiza que la cuenta de prueba exista (la crea si hace falta) y la vuelve a registrar.
+# La cuenta de prueba ya existe: el hook Before de @SM-09 la registra antes del escenario.
 Cuando('envío el registro con un usuario que ya existe') do
-  login_page.asegurar_cuenta
   self.ultima_alerta = signup_page.submit_with_alert(TestUser.user, TestUser.password)
 end
 
