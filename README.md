@@ -8,28 +8,31 @@
 ![Selenium](https://img.shields.io/badge/Selenium-WebDriver-brightgreen)
 ![Git](https://img.shields.io/badge/Git-Version%20Control-orange)
 
-Suite de 60 casos BDD en español. Cucumber ejecuta los pasos escritos en Ruby y Capybara maneja Chrome mediante Selenium.
+Suite de 80 casos BDD en español. Cucumber ejecuta los pasos escritos en Ruby y Capybara maneja Chrome mediante Selenium.
 
 | Área | Escenarios |
 | --- | ---: |
-| Catálogo, filtros y ficha de producto | 24 |
-| Inicio, persistencia y cierre de sesión | 11 |
-| Agregar y gestionar productos del carrito | 14 |
-| Compra y cancelación | 11 |
-| **Total** | **60** |
+| Catálogo, filtros y ficha de producto | 31 |
+| Inicio, persistencia y cierre de sesión | 12 |
+| Registro, contacto e información | 9 |
+| Agregar y gestionar productos del carrito | 16 |
+| Compra y cancelación | 12 |
+| **Total** | **80** |
 
 ## Relación con Trello
 
 | Tarjeta | Cobertura del avance |
 | --- | --- |
-| SM-01 · Home | Carga del catálogo, paginación con Next, apertura de una ficha desde la segunda página y regreso a Home |
+| SM-01 · Home | Carga del catálogo, paginación con Next y Previous, apertura de una ficha desde la segunda página y regreso a Home |
 | SM-02 · Log in | Formulario, acceso válido, contraseña incorrecta, usuario inexistente, recuperación del acceso, campos vacíos y sesión al navegar |
 | SM-03 · Categories | Filtros y cambios en ambos sentidos entre las tres categorías |
 | SM-04 · Product Details | Nombre, comparación de precios entre catálogo y ficha, descripción e imagen |
 | SM-05 · Add to cart | Agregar productos de las tres categorías |
 | SM-06 · Cart | Precios por fila, combinaciones de productos, recálculo y persistencia al recargar o navegar |
 | SM-07 · Place Order | Total en el formulario, compras de uno o varios productos, validación de campos obligatorios y cancelación |
-| SM-08 · Log out | Cierre de sesión inmediato y comprobación tras recargar |
+| SM-08 · Log out | Cierre de sesión inmediato, comprobación tras recargar y estado al volver con Atrás (E52) |
+| SM-09 · Sign up | Registro nuevo, usuario existente y campos obligatorios vacíos |
+| SM-10 · Contact / About us | Envío y cierre del formulario de contacto; apertura y cierre de la ventana con el video |
 
 Cada fila de `Ejemplos` se ejecuta como un caso independiente. El avance conserva como observaciones exploratorias el comportamiento de `Previous` y de **Atrás** tras cerrar sesión.
 
@@ -37,7 +40,7 @@ Cada fila de `Ejemplos` se ejecuta como un caso independiente. El avance conserv
 
 ```sh
 bundle install        # requiere Ruby 3.4+ y Google Chrome (Selenium Manager descarga el driver)
-bundle exec cucumber  # los 60 escenarios
+bundle exec cucumber  # los 80 escenarios
 ```
 
 Los escenarios de inicio de sesión necesitan una cuenta. Hay dos opciones:
@@ -47,7 +50,7 @@ Los escenarios de inicio de sesión necesitan una cuenta. Hay dos opciones:
 
 ## Ejecutar por tarjeta de Trello
 
-Todos los escenarios llevan una etiqueta `@SM-01` … `@SM-08`:
+Todos los escenarios llevan una etiqueta `@SM-01` … `@SM-10`:
 
 ```sh
 bundle exec cucumber --tags @SM-03
@@ -60,22 +63,23 @@ Los perfiles se definen en `cucumber.yml` y se activan con `-p <nombre>`:
 
 | Perfil | Qué hace |
 | --- | --- |
-| *(sin perfil)* | Los 60 escenarios, sin configurar nada |
-| `-p smoke` | Los 54 escenarios etiquetados `@smoke`, sin credenciales |
-| `-p sesion` | Solo los 11 escenarios `@inicio_sesion` |
+| *(sin perfil)* | Los 80 escenarios, sin configurar nada (los 3 `@bug_conocido` se omiten) |
+| `-p smoke` | Los 70 escenarios etiquetados `@smoke` |
+| `-p sesion` | Solo los 12 escenarios `@inicio_sesion` |
 | `-p headless` | Todo sin abrir ventana de Chrome (`HEADLESS=1`) |
 | `-p evidence` | Además guarda una captura después de cada paso (`EVIDENCE=1`) |
 | `-p reporte` | Todo con reporte HTML en `reports/suite.html` |
+| `-p bugs` | Solo los 3 escenarios `@bug_conocido` (E48, E49, E50): describen el comportamiento correcto y fallan mientras el defecto exista |
 
 Los perfiles se pueden combinar: `bundle exec cucumber -p smoke -p headless -p reporte`.
 
 ### Ejemplos de uso
 
 ```sh
-# Ejecutar los 54 casos @smoke (recomendado)
+# Ejecutar los 70 casos @smoke (recomendado)
 bundle exec cucumber -p smoke
 
-# Ejecutar solo los 11 casos de sesión
+# Ejecutar solo los 12 casos de sesión
 bundle exec cucumber -p sesion -p reporte
 
 # Ejecutar todo sin ventana visible
@@ -93,8 +97,8 @@ bundle exec cucumber -p smoke -p evidence
 ```
 cucumber.yml                     Perfiles de ejecución
 features/
-  *.feature                      5 features (60 escenarios en español)
-  step_definitions/              4 archivos de pasos, delegan en los Page Objects
+  *.feature                      8 features (80 escenarios en español)
+  step_definitions/              6 archivos de pasos, delegan en los Page Objects
   support/
     env.rb                       Capybara + Chrome (headless opcional)
     hooks.rb                     BeforeAll/AfterAll, Before/After y AfterStep
@@ -107,6 +111,9 @@ features/
       login_page.rb              Modal de login y estado de sesión
       cart_page.rb               Tabla del carrito y totales
       order_page.rb              Formulario de compra y confirmación
+      signup_page.rb             Modal de registro
+      contact_page.rb            Formulario de contacto
+      about_page.rb              Ventana About us con video
 ```
 
 ## Capturas y evidencia
@@ -134,6 +141,8 @@ Los steps **delegan** en los Page Objects, manteniendo el texto Gherkin idéntic
 | `LoginPage` | Modal de login, credenciales, alertas, saludo |
 | `CartPage` | Tabla del carrito, totales, borrado de filas |
 | `OrderPage` | Formulario de compra, confirmación, cierre |
+| `SignupPage` | Modal de registro y alertas |
+| `ContactPage` / `AboutPage` | Formulario de contacto y ventana con el video |
 
 ## Datos de prueba
 
