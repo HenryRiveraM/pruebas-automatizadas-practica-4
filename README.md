@@ -124,3 +124,11 @@ Los datos ficticios para el formulario de compra: nombre: `Comprador de prueba`,
 ## License
 
 MIT License (o el que corresponda para tu organización).
+
+## Lenguajes y tecnologías
+
+- **Ruby 3.4+** - lenguaje de scripting
+- **Cucumber 12** - BDD test framework
+- **Capybara 3.40** - page objects y navegación
+- **Selenium WebDriver** - control de Chrome
+- **Git** - control de versiones
