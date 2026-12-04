@@ -29,7 +29,7 @@ class CartPage < BasePage
   end
 
   def has_product_with_price?(product, price)
-    row = find(ROWS, text: product)
+    row = find_product_row(product)
     row.has_css?('td', exact_text: price)
   end
 
@@ -38,12 +38,29 @@ class CartPage < BasePage
   end
 
   def delete(product)
-    row = find(ROWS, text: product)
+    row = find_product_row(product)
     row.click_link('Delete', exact: true)
   end
 
   # Vacío de verdad: ni filas, ni celdas, ni total visible.
   def empty?
     has_no_css?(ROWS) && has_no_css?(CELLS) && has_no_css?(TOTAL)
+  end
+
+  private
+
+  def find_product_row(product)
+    xpath = "//tbody[@id='tbodyid']/tr[td[normalize-space(.)=#{xpath_literal(product)}]]"
+    find(:xpath, xpath)
+  end
+
+  def xpath_literal(value)
+    value = value.to_s
+
+    return "'#{value}'" unless value.include?("'")
+    return %("#{value}") unless value.include?('"')
+
+    parts = value.split("'")
+    "concat(#{parts.map { |part| "'#{part}'" }.join(%q{, "'", })})"
   end
 end
