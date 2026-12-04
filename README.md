@@ -52,7 +52,60 @@ Para generar un reporte HTML de los 60 casos sin abrir una ventana, crea la carp
 ## Ejecutar los 54 casos sin credenciales
 
 ```sh
-bundle exec cucumber --tags @smoke --publish-quiet
+bundle exec cucumber -p smoke
 ```
 
-Para ejecutar solo los once casos de sesión, usa el comando con credenciales y añade `--tags @inicio_sesion`.
+Para ejecutar solo los once casos de sesión, usa el comando con credenciales y añade `-p sesion`.
+
+## Perfiles de ejecución
+
+Los perfiles se definen en `cucumber.yml` y se activan con `-p <nombre>`.
+
+| Perfil | Qué hace |
+| --- | --- |
+| *(sin perfil)* | Los 60 escenarios (11 necesitan credenciales) |
+| `-p smoke` | Los 54 escenarios etiquetados `@smoke`, sin credenciales |
+| `-p sesion` | Solo los 11 escenarios `@inicio_sesion` (requieren `DEMOBLAZE_USER` / `DEMOBLAZE_PASSWORD`) |
+| `-p headless` | Todo sin abrir ventana de Chrome (`HEADLESS=1`) |
+| `-p evidence` | Además guarda una captura después de cada paso (`EVIDENCE=1`) |
+| `-p reporte` | Todo con reporte HTML en `reports/suite.html` |
+
+Los perfiles se pueden combinar: `bundle exec cucumber -p smoke -p headless -p reporte`.
+
+## Estructura del proyecto
+
+```
+cucumber.yml                     Perfiles de ejecución
+features/
+  *.feature                      5 features (60 escenarios en español)
+  step_definitions/              4 archivos de pasos, delegan en los Page Objects
+  support/
+    env.rb                       Capybara + Chrome (headless opcional)
+    hooks.rb                     BeforeAll/AfterAll, Before/After y AfterStep
+    test_data.rb                 Precios y datos ficticios (no se leen de la UI)
+    world_pages.rb               Expone los Page Objects a los steps
+    pages/
+      base_page.rb               Clase base (DSL de Capybara + matchers)
+      home_page.rb               Catálogo, categorías y ficha de producto
+      login_page.rb              Modal de login y estado de sesión
+      cart_page.rb               Tabla del carrito y totales
+      order_page.rb              Formulario de compra y confirmación
+```
+
+## Capturas y evidencia
+
+- `After` guarda una captura de **cada** escenario en `reports/screenshots/<feature>/<línea>_<escenario>/` y la adjunta al reporte HTML.
+- `AfterStep` con `-p evidence` añade `paso_01.png`, `paso_02.png`, … dentro de la misma carpeta.
+- `AfterAll` imprime el resumen en consola y lo escribe en `reports/resumen.txt`.
+- La carpeta `reports/` está en `.gitignore`: no se versiona.
+
+Para dejar de adjuntar capturas, no uses `-p reporte` ni `-p evidence` con `--format html`; las capturas siempre se guardan en disco pero solo se adjuntan si hay un formatter que las muestre.
+
+## Modo sin ventana (CI)
+
+```sh
+bundle exec cucumber -p smoke -p headless -p reporte
+```
+
+Abre `reports/suite.html` al terminar.
+

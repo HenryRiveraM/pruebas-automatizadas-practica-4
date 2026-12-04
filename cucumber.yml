@@ -1,0 +1,16 @@
+# Perfiles: atajos para arrancar Cucumber sin teclear los flags cada vez.
+#   bundle exec cucumber features/1demoblaze.feature
+#   bundle exec cucumber --format html --out reports/reporte.html
+#
+#   (sin perfil)   -> los 60 escenarios (11 necesitan DEMOBLAZE_USER / DEMOBLAZE_PASSWORD)
+#   -p smoke       -> los 54 escenarios @smoke, sin credenciales
+#   -p sesion      -> solo los 11 escenarios @inicio_sesion (requieren credenciales)
+#   -p headless    -> todo sin abrir ventana de Chrome (HEADLESS=1)
+#   -p evidence    -> captura ademas despues de cada paso (EVIDENCE=1)
+#   -p reporte     -> todo con reporte HTML en reports/suite.html
+default: --publish-quiet
+smoke: --tags '@smoke' --publish-quiet
+sesion: --tags '@inicio_sesion' --publish-quiet
+headless: HEADLESS=1 --publish-quiet
+evidence: EVIDENCE=1 --publish-quiet
+reporte: --format pretty --format html --out reports/suite.html --publish-quiet
