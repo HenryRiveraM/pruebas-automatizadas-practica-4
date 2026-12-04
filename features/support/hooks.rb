@@ -8,7 +8,7 @@ module SuiteEvidence
   SUMMARY_FILE = File.join(ROOT, 'reports', 'resumen.txt').freeze
 
   class << self
-    attr_accessor :started_at, :results, :step_number, :feature_dir, :scenario_slug, :scenario_dir
+    attr_accessor :started_at, :results, :step_number, :feature_dir, :scenario_slug, :scenario_dir, :browser_used
 
     def enabled?
       ENV['EVIDENCE'] == '1'
@@ -65,6 +65,7 @@ Before do |scenario|
   SuiteEvidence.feature_dir = SuiteEvidence.feature_dir_for(scenario)
   SuiteEvidence.scenario_slug = SuiteEvidence.slugify(scenario.name)
   SuiteEvidence.step_number = 0
+  SuiteEvidence.browser_used = false
   SuiteEvidence.scenario_dir = File.join(
     SuiteEvidence::SCREENSHOTS_DIR,
     SuiteEvidence.feature_dir,
@@ -86,8 +87,9 @@ After do |scenario|
   )
 
   begin
-    # Solo captura si el escenario llegó a abrir Chrome; si no, no hay nada que fotografiar.
-    if Capybara.send(:session_pool).any?
+    # Solo captura si el escenario llegó a ejecutar algún paso (y por tanto a abrir Chrome);
+    # si no, `page` arrancaría un navegador solo para fotografiar una página en blanco.
+    if SuiteEvidence.browser_used
       page.save_screenshot(captura)
       attach(captura, 'image/png') # aparece dentro del reporte HTML
     end
@@ -98,17 +100,18 @@ After do |scenario|
   duracion = @scenario_started_at ? (Time.now - @scenario_started_at).round(1) : 0
   puts "   [#{estado}] #{scenario.name} - #{duracion} s"
 
+  # Session#quit es API pública: cierra Chrome y, si no se había abierto, no arranca uno.
+  # Capybara crea un driver nuevo la próxima vez que el siguiente escenario use `page`.
   begin
-    page.driver.quit
+    Capybara.current_session.quit
   rescue StandardError
     nil # el navegador ya estaba cerrado
   end
-  # Vacía el pool: sin esto Capybara reutiliza el driver viejo y las opciones nuevas no se aplican.
-  Capybara.send(:session_pool).clear
 end
 
 # Evidencia paso a paso. Solo con EVIDENCE=1, invocado como: -p evidence
 AfterStep do
+  SuiteEvidence.browser_used = true
   @step_number = (@step_number || 0) + 1
   next unless SuiteEvidence.enabled?
 
