@@ -4,6 +4,7 @@ require 'selenium-webdriver'
 
 # Carga los Page Objects, los datos de prueba y los helpers compartidos por los steps.
 require_relative 'test_data'
+require_relative 'test_user'
 require_relative 'world_pages'
 require_relative 'pages/base_page'
 require_relative 'pages/home_page'

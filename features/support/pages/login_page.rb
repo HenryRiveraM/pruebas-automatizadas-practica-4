@@ -1,6 +1,7 @@
 require 'securerandom'
 require_relative 'base_page'
 require_relative '../test_data'
+require_relative '../test_user'
 
 # Modal de inicio de sesión y estado de la sesión en la barra superior.
 class LoginPage < BasePage
@@ -33,11 +34,20 @@ class LoginPage < BasePage
   end
 
   def submit_correct_credentials
-    submit_with(ENV.fetch('DEMOBLAZE_USER'), ENV.fetch('DEMOBLAZE_PASSWORD'))
+    asegurar_cuenta
+    submit_with(TestUser.user, TestUser.password)
   end
 
   def submit_wrong_password
-    submit_with_alert(ENV.fetch('DEMOBLAZE_USER'), TestData::CLAVE_INCORRECTA)
+    asegurar_cuenta
+    submit_with_alert(TestUser.user, TestData::CLAVE_INCORRECTA)
+  end
+
+  # Registra la cuenta de prueba (Sign up) en una sesión de Chrome aparte, para no
+  # tocar el formulario que el escenario ya tenga abierto. Solo ocurre una vez por
+  # corrida y solo si no se definieron DEMOBLAZE_USER y DEMOBLAZE_PASSWORD.
+  def asegurar_cuenta
+    TestUser.ensure_registered! { |user, password| registrar(user, password) }
   end
 
   def submit_unknown_user
@@ -84,5 +94,27 @@ class LoginPage < BasePage
 
   def has_no_logout_link?
     has_no_link?('Log out', exact: true)
+  end
+
+  private
+
+  def registrar(user, password)
+    Capybara.using_session(:registro) do
+      begin
+        visit '/index.html'
+        find('#signin2').click
+        mensaje = nil
+        within '#signInModal' do
+          fill_in 'sign-username', with: user
+          fill_in 'sign-password', with: password
+          mensaje = aceptando_alerta { click_button 'Sign up', exact: true }
+        end
+        return if mensaje == 'Sign up successful.'
+
+        raise "No se pudo registrar la cuenta de prueba: #{mensaje.inspect}"
+      ensure
+        Capybara.current_session.quit
+      end
+    end
   end
 end
