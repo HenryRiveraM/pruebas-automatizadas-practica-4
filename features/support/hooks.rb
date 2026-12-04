@@ -2,7 +2,7 @@ require 'fileutils'
 
 # Capturas por escenario, evidencia por paso y resumen de la corrida completa.
 module SuiteEvidence
-  ROOT = File.expand_path('../..', __dir__) # raiz del proyecto
+  ROOT = File.expand_path('../..', __dir__) # raíz del proyecto
   SCREENSHOTS_DIR = File.join(ROOT, 'reports', 'screenshots').freeze
   EVIDENCE_DIR = File.join(ROOT, 'reports', 'evidence').freeze
   SUMMARY_FILE = File.join(ROOT, 'reports', 'resumen.txt').freeze
@@ -14,6 +14,7 @@ module SuiteEvidence
       ENV['EVIDENCE'] == '1'
     end
 
+    # Nombre de carpeta legible y seguro para Windows a partir del título del escenario.
     def slugify(text)
       text.to_s.downcase.gsub(/[^a-z0-9]+/, '_').gsub(/\A_+|_+\z/, '')[0, 60]
     end
@@ -24,13 +25,13 @@ module SuiteEvidence
   end
 end
 
-# Arranque y cierre de la corrida: prepara carpetas y publica el total.
+# Arranque y cierre de la corrida: prepara las carpetas y publica el total.
 BeforeAll do
   FileUtils.mkdir_p(SuiteEvidence::SCREENSHOTS_DIR)
   FileUtils.mkdir_p(SuiteEvidence::EVIDENCE_DIR)
   SuiteEvidence.started_at = Time.now
   SuiteEvidence.results = Hash.new(0)
-  puts "== Inicio de la ejecucion: #{SuiteEvidence.started_at.strftime('%H:%M:%S')} =="
+  puts "== Inicio de la ejecución: #{SuiteEvidence.started_at.strftime('%H:%M:%S')} =="
 end
 
 AfterAll do
@@ -38,7 +39,7 @@ AfterAll do
   total = SuiteEvidence.results.values.sum
   resumen = SuiteEvidence.results.map { |estado, n| "#{estado}: #{n}" }.join(' | ')
 
-  linea = "== Fin de la ejecucion. #{total} escenarios (#{resumen}) en #{elapsed} s =="
+  linea = "== Fin de la ejecución. #{total} escenarios (#{resumen}) en #{elapsed} s =="
   puts linea
 
   begin
@@ -52,10 +53,11 @@ AfterAll do
     ].join("\n"))
     puts "== Resumen guardado en reports/resumen.txt =="
   rescue StandardError => e
-    warn "No se pudo escribir el resumen: #{e.message}"  end
+    warn "No se pudo escribir el resumen: #{e.message}"
+  end
 end
 
-# Por escenario: reserva la carpeta donde caeran sus imagenes.
+# Por escenario: reserva la carpeta donde caerán sus imágenes.
 Before do |scenario|
   @scenario_started_at = Time.now
   @step_number = 0
@@ -71,8 +73,8 @@ Before do |scenario|
   FileUtils.mkdir_p(SuiteEvidence.scenario_dir)
 end
 
-# Se ejecuta tambien cuando el escenario falla o queda omitido, y hace tres cosas:
-# guarda la captura final y la adjunta al reporte, imprime estado y duracion,
+# Se ejecuta también cuando el escenario falla o queda omitido, y hace tres cosas:
+# guarda la captura final y la adjunta al reporte, imprime estado y duración,
 # y apaga Chrome para que el escenario siguiente no herede nada del anterior.
 After do |scenario|
   estado = scenario.status.to_s.upcase
@@ -84,7 +86,7 @@ After do |scenario|
   )
 
   begin
-    # Solo captura si el escenario llego a abrir Chrome (evita relanzarlo para nada).
+    # Solo captura si el escenario llegó a abrir Chrome; si no, no hay nada que fotografiar.
     if Capybara.send(:session_pool).any?
       page.save_screenshot(captura)
       attach(captura, 'image/png') # aparece dentro del reporte HTML
@@ -101,7 +103,7 @@ After do |scenario|
   rescue StandardError
     nil # el navegador ya estaba cerrado
   end
-  # Vacia el pool: si no, Capybara reutiliza el driver viejo y las opciones nuevas no se aplican.
+  # Vacía el pool: sin esto Capybara reutiliza el driver viejo y las opciones nuevas no se aplican.
   Capybara.send(:session_pool).clear
 end
 

@@ -1,9 +1,10 @@
 require_relative 'base_page'
 
-# Pagina del carrito: tabla de productos, totales y borrado
+# Página del carrito: tabla de productos, totales y borrado de filas.
 class CartPage < BasePage
   TABLE = '#tbodyid'.freeze
   ROWS = '#tbodyid tr'.freeze
+  CELLS = '#tbodyid td'.freeze
   TOTAL = '#totalp'.freeze
 
   def open
@@ -19,20 +20,16 @@ class CartPage < BasePage
   end
 
   def has_product?(product)
-    has_css?('#tbodyid td', exact_text: product)
+    has_css?(CELLS, exact_text: product)
   end
 
   def has_no_product?(product)
-    has_no_css?('#tbodyid td', exact_text: product)
+    has_no_css?(CELLS, exact_text: product)
   end
 
   def has_product_with_price?(product, price)
     row = find(ROWS, text: product)
     row.has_css?('td', exact_text: price)
-  end
-
-  def total
-    find(TOTAL).text
   end
 
   def has_total?(total_value)
@@ -44,7 +41,8 @@ class CartPage < BasePage
     row.click_link('Delete', exact: true)
   end
 
+  # Vacío de verdad: ni filas, ni celdas, ni total visible.
   def empty?
-    has_no_css?(ROWS)
+    has_no_css?(ROWS) && has_no_css?(CELLS) && has_no_css?(TOTAL)
   end
 end

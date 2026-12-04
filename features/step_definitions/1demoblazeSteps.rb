@@ -39,6 +39,7 @@ Cuando('regreso a Home') do
 end
 
 Dado('(que )veo {string} como precio de {string} en el catálogo') do |price, product|
+  TestData.verificar_precio(product, price)
   expect(home_page).to have_card_price(product, price)
 end
 

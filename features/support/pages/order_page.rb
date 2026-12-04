@@ -1,7 +1,7 @@
 require_relative 'base_page'
 require_relative '../test_data'
 
-# Formulario de compra (Place Order) y su confirmacion
+# Formulario de compra (Place Order) y su confirmación.
 class OrderPage < BasePage
   MODAL = '#orderModal'.freeze
   SWEET_ALERT = '.sweet-alert.visible'.freeze
@@ -26,7 +26,7 @@ class OrderPage < BasePage
     end
   end
 
-  # Devuelve el texto de la alerta si la compra es rechazada
+  # Envía datos inválidos y devuelve el texto de la alerta de validación.
   def submit_with_alert(name, card)
     within MODAL do
       fill_in NAME_FIELD, with: name
@@ -42,7 +42,7 @@ class OrderPage < BasePage
     submit
   end
 
-  # Lee el titulo y el detalle de la confirmacion y vuelve al carrito
+  # Lee el título y el detalle de la confirmación, la descarta y vuelve al carrito.
   def confirm_and_return_to_cart
     data = {}
     within SWEET_ALERT do
@@ -54,6 +54,8 @@ class OrderPage < BasePage
     data
   end
 
+  # Espera a que terminen las transiciones del modal antes de pulsar, para no
+  # perder el clic cuando la animación todavía está en curso.
   def close_form(button)
     within MODAL do
       find_button(button, exact: true)
