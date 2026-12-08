@@ -1,6 +1,9 @@
 # language: es
 @smoke @SM-09
 Característica: Registro de usuarios en Demoblaze
+  Como visitante de Demoblaze
+  Quiero registrar una cuenta nueva con mis credenciales
+  Para poder iniciar sesión y utilizar la tienda como usuario registrado
 
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
@@ -11,7 +14,7 @@ Característica: Registro de usuarios en Demoblaze
     Entonces aparece la alerta "Sign up successful."
 
   Escenario: Rechazar el registro de un usuario que ya existe
-    Cuando envío el registro con un usuario que ya existe
+    Cuando envío el registro con el usuario existente "qa_equipo_demoblaze_ucb"
     Entonces aparece la alerta "This user already exist."
 
   Esquema del escenario: Rechazar un registro con campos obligatorios vacíos
