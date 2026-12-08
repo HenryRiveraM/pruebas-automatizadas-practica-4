@@ -74,16 +74,16 @@ Before do |scenario|
   FileUtils.mkdir_p(SuiteEvidence.scenario_dir)
 end
 
-# Cuenta de prueba: se registra (una vez por corrida) antes de los escenarios que la usan.
-# Sin DEMOBLAZE_USER / DEMOBLAZE_PASSWORD, se crea una cuenta aleatoria con Sign up.
-Before('@inicio_sesion or @SM-09') do
-  login_page.asegurar_cuenta
-end
-
 # Escenarios de hallazgos conocidos: describen el comportamiento correcto y fallan mientras
 # el defecto exista. Se omiten en la corrida normal y se ejecutan con -p bugs (BUGS=1).
 Before('@bug_conocido') do
   skip_this_scenario unless ENV['BUGS'] == '1'
+end
+
+# Cuenta de prueba: se registra (una vez por corrida) antes de los escenarios que la usan.
+# Sin DEMOBLAZE_USER / DEMOBLAZE_PASSWORD, usa la cuenta explícita del equipo.
+Before('@inicio_sesion or @SM-09') do
+  login_page.asegurar_cuenta
 end
 
 # Se ejecuta también cuando el escenario falla o queda omitido, y hace tres cosas:

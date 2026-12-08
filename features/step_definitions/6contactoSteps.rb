@@ -2,8 +2,13 @@ Cuando('abro el formulario de contacto') do
   contact_page.open_modal
 end
 
-Cuando('envío el mensaje con correo {string}, nombre {string} y texto {string}') do |correo, nombre, texto|
-  self.ultima_alerta = contact_page.send_message(correo, nombre, texto)
+Cuando('envío el formulario de contacto con los siguientes datos:') do |table|
+  datos = table.rows_hash
+  self.ultima_alerta = contact_page.send_message(
+    datos.fetch('correo'),
+    datos.fetch('nombre'),
+    datos.fetch('mensaje')
+  )
 end
 
 Cuando('cierro el formulario de contacto con {string}') do |boton|

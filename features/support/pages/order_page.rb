@@ -7,6 +7,7 @@ class OrderPage < BasePage
   SWEET_ALERT = '.sweet-alert.visible'.freeze
   NAME_FIELD = 'name'.freeze
   CARD_FIELD = 'card'.freeze
+  TOTAL_LABEL = '#totalm'.freeze
   PURCHASE_BUTTON = 'Purchase'.freeze
 
   def open_form(button)
@@ -26,6 +27,11 @@ class OrderPage < BasePage
     end
   end
 
+  def submit_with(name, card)
+    fill(name, card)
+    submit
+  end
+
   # Envía datos inválidos y devuelve el texto de la alerta de validación.
   def submit_with_alert(name, card)
     within MODAL do
@@ -38,8 +44,7 @@ class OrderPage < BasePage
   end
 
   def submit_fake_data
-    fill(TestData::COMPRA[:nombre], TestData::COMPRA[:tarjeta])
-    submit
+    submit_with(TestData::COMPRA[:nombre], TestData::COMPRA[:tarjeta])
   end
 
   # Lee el título y el detalle de la confirmación, la descarta y vuelve al carrito.
@@ -54,19 +59,9 @@ class OrderPage < BasePage
     data
   end
 
-  # Espera a que terminen las transiciones del modal antes de pulsar, para no
-  # perder el clic cuando la animación todavía está en curso.
+  # Reutiliza pulsar_tras_animacion de BasePage para esperar transiciones del modal Bootstrap.
   def close_form(button)
-    within MODAL do
-      find_button(button, exact: true)
-      evaluate_async_script(<<~JS)
-        const done = arguments[0];
-        const modal = document.querySelector('#orderModal');
-        const transitions = modal.getAnimations({ subtree: true });
-        Promise.allSettled(transitions.map(t => t.finished)).then(() => done(true));
-      JS
-      click_button(button, exact: true)
-    end
+    pulsar_tras_animacion(MODAL, button)
   end
 
   def visible?
@@ -83,7 +78,7 @@ class OrderPage < BasePage
 
   def has_total?(total_value)
     within MODAL do
-      has_css?('#totalm', exact_text: "Total: #{total_value}")
+      has_css?(TOTAL_LABEL, exact_text: "Total: #{total_value}")
     end
   end
 end

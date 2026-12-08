@@ -1,5 +1,5 @@
-require 'securerandom'
 require_relative 'base_page'
+require_relative 'signup_page'
 require_relative '../test_data'
 require_relative '../test_user'
 
@@ -9,9 +9,11 @@ class LoginPage < BasePage
   USER_FIELD = 'loginusername'.freeze
   PASSWORD_FIELD = 'loginpassword'.freeze
   SUBMIT_BUTTON = 'Log in'.freeze
+  WELCOME_LABEL = '#nameofuser'.freeze
+  LOGIN_LINK_ID = '#login2'.freeze
 
   def open_modal
-    find('#login2').click
+    find(LOGIN_LINK_ID).click
   end
 
   def submit_with(user, password)
@@ -22,7 +24,7 @@ class LoginPage < BasePage
     end
   end
 
-  # Envía credenciales inválidas y devuelve el texto de la alerta que devuelve la app.
+  # Envía credenciales y devuelve el texto de la alerta que devuelve la app.
   def submit_with_alert(user, password)
     within MODAL do
       fill_in USER_FIELD, with: user
@@ -33,31 +35,29 @@ class LoginPage < BasePage
     end
   end
 
-  def submit_correct_credentials
-    submit_with(TestUser.user, TestUser.password)
+  def submit_correct_credentials(user = TestUser.user)
+    submit_with(user, TestUser.password)
   end
 
-  def submit_wrong_password
-    submit_with_alert(TestUser.user, TestData::CLAVE_INCORRECTA)
+  def submit_wrong_password(user = TestUser.user)
+    submit_with_alert(user, TestData::CLAVE_INCORRECTA)
   end
 
-  # Registra la cuenta de prueba (Sign up) si no se definieron DEMOBLAZE_USER y
-  # DEMOBLAZE_PASSWORD. Lo invoca el hook Before de los escenarios que la necesitan,
-  # antes de que el escenario abra su propio Chrome; solo ocurre una vez por corrida.
+  # Asegura que la cuenta de prueba del equipo exista en Demoblaze (una vez por corrida).
+  # Si ya fue registrada previamente, Demoblaze devuelve "This user already exist." y se reutiliza.
   def asegurar_cuenta
     TestUser.ensure_registered! { |user, password| registrar(user, password) }
   end
 
-  def has_welcome?(greeting, user, link)
-    has_css?('#nameofuser', exact_text: "#{greeting} #{user}") && has_link?(link, exact: true)
+  def has_welcome_message?(expected_text, link = 'Log out')
+    has_css?(WELCOME_LABEL, exact_text: expected_text) && has_link?(link, exact: true)
   end
 
   def has_no_welcome?
-    has_no_css?('#nameofuser')
+    has_no_css?(WELCOME_LABEL)
   end
 
   # El formulario está completo y ambos campos llegan limpios, sin datos precargados.
-  # find_field busca por id/nombre, igual que has_field?; find lo interpretaría como CSS.
   def has_form_fields?
     within MODAL do
       tiene_usuario = has_field?(USER_FIELD, type: 'text')
@@ -74,39 +74,27 @@ class LoginPage < BasePage
     click_link('Log out', exact: true)
   end
 
-  def reload_page
-    refresh
-  end
-
   def has_signup_option?
     has_link?('Sign up', exact: true)
   end
 
-  def has_login_link?
-    has_link?('Log in', exact: true)
+  def has_login_link?(text = 'Log in')
+    has_link?(text, exact: true)
   end
 
-  def has_no_logout_link?
-    has_no_link?('Log out', exact: true)
+  def has_no_logout_link?(text = 'Log out')
+    has_no_link?(text, exact: true)
   end
 
   private
 
   def registrar(user, password)
     visit '/index.html'
-    find('#signin2').click
-    mensaje = nil
-    within '#signInModal' do
-      fill_in 'sign-username', with: user
-      fill_in 'sign-password', with: password
-      escrito = [find_field('sign-username').value, find_field('sign-password').value]
-      unless escrito == [user, password]
-        raise "El formulario de registro no conservó lo escrito (usuario: #{escrito[0].inspect}, clave vacía: #{escrito[1].to_s.empty?})"
-      end
-
-      mensaje = aceptando_alerta { click_button 'Sign up', exact: true }
-    end
-    raise "No se pudo registrar la cuenta de prueba: #{mensaje.inspect}" unless mensaje == 'Sign up successful.'
+    signup = SignupPage.new
+    signup.open_modal
+    mensaje = signup.submit_with_alert(user, password)
+    validos = ['Sign up successful.', 'This user already exist.']
+    raise "No se pudo preparar la cuenta de prueba #{user.inspect}: #{mensaje.inspect}" unless validos.include?(mensaje)
   ensure
     # Cierra este Chrome: el escenario abrirá uno limpio al visitar la página de inicio.
     Capybara.current_session.quit

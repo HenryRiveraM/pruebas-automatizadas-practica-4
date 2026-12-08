@@ -1,7 +1,16 @@
-# Clase base de todos los Page Objects: aporta el DSL de Capybara y los matchers de RSpec.
+# Clase base de todos los Page Objects: aporta únicamente el DSL de Capybara.
+# Siguiendo el patrón Page Object (Martin Fowler), las aserciones viven en los
+# step definitions y nunca dentro de los Page Objects.
 class BasePage
   include Capybara::DSL
-  include RSpec::Matchers
+
+  def reload_page
+    refresh
+  end
+
+  def go_back
+    page.go_back
+  end
 
   private
 

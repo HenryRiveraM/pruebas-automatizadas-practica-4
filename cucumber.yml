@@ -2,15 +2,13 @@
 #   bundle exec cucumber features/1demoblaze.feature
 #   bundle exec cucumber --format html --out reports/reporte.html
 #
-#   (sin perfil)   -> los 80 escenarios; los @bug_conocido se omiten (sin DEMOBLAZE_USER / DEMOBLAZE_PASSWORD se registra
-#                     una cuenta aleatoria con Sign up la primera vez que hace falta)
-#   -p smoke       -> los 70 escenarios @smoke
-#   -p sesion      -> solo los 12 escenarios @inicio_sesion (cuenta propia o generada)
+#   (sin perfil)   -> los 80 escenarios; los 4 @bug_conocido se omiten (76 activos)
+#   -p smoke       -> los 76 escenarios etiquetados @smoke (cubre SM-01 a SM-10)
+#   -p sesion      -> solo los escenarios @inicio_sesion (11 activos + 1 @bug_conocido omitido)
 #   -p headless    -> todo sin abrir ventana de Chrome (HEADLESS=1)
-#   -p evidence    -> captura ademas despues de cada paso (EVIDENCE=1)
-#   (todos los perfiles menos bugs reintentan 1 vez un escenario que falle, por la red del sitio público)
+#   -p evidence    -> captura además después de cada paso (EVIDENCE=1)
 #   -p reporte     -> todo con reporte HTML en reports/suite.html
-#   -p bugs        -> solo los 3 escenarios @bug_conocido (hallazgos exploratorios; fallan si el defecto existe)
+#   -p bugs        -> solo los 4 escenarios @bug_conocido (E48, E49, E50, E52; fallan mientras el defecto exista)
 default: --retry 1 --publish-quiet
 smoke: --tags '@smoke' --retry 1 --publish-quiet
 sesion: --tags '@inicio_sesion' --retry 1 --publish-quiet

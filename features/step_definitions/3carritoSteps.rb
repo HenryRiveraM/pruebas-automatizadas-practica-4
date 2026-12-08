@@ -1,5 +1,5 @@
 Cuando('agrego el producto al carrito') do
-  home_page.add_to_cart_from_detail
+  product_page.add_to_cart
 end
 
 Cuando('(que )abro el carrito') do

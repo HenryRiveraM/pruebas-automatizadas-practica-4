@@ -1,13 +1,20 @@
 # language: es
 @smoke @SM-10
 Característica: Contacto e información en Demoblaze
+  Como visitante de Demoblaze
+  Quiero enviar mensajes de contacto y consultar la información de la empresa
+  Para comunicarme con soporte y conocer más sobre la tienda
 
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
 
   Escenario: Enviar un mensaje de contacto
     Cuando abro el formulario de contacto
-    Y envío el mensaje con correo "prueba@example.com", nombre "Comprador de prueba" y texto "Mensaje de prueba"
+    Y envío el formulario de contacto con los siguientes datos:
+      | campo   | valor               |
+      | correo  | prueba@example.com  |
+      | nombre  | Comprador de prueba |
+      | mensaje | Mensaje de prueba   |
     Entonces aparece la alerta "Thanks for the message!!"
 
   Escenario: Cerrar el formulario de contacto sin enviar
