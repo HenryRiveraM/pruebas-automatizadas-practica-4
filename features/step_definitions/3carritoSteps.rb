@@ -42,3 +42,31 @@ end
 Cuando('(que )agrego {string}, {string} y {string} al carrito') do |primero, segundo, tercero|
   home_page.add_products_to_cart(primero, segundo, tercero)
 end
+
+
+
+Cuando('agrego los siguientes productos al carrito:') do |tabla|
+  productos = tabla.hashes
+
+  productos.each do |fila|
+    TestData.verificar_precio(
+      fila.fetch('producto'),
+      fila.fetch('precio')
+    )
+  end
+
+  home_page.add_products_to_cart(
+    *productos.map { |fila| fila.fetch('producto') }
+  )
+end
+
+Entonces('veo los siguientes productos en el carrito:') do |tabla|
+  tabla.hashes.each do |fila|
+    producto = fila.fetch('producto')
+    precio = fila.fetch('precio')
+
+    TestData.verificar_precio(producto, precio)
+
+    expect(cart_page).to have_product_with_price(producto, precio)
+  end
+end
