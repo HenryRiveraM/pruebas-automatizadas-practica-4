@@ -2,8 +2,9 @@ Dado('que abro la página de inicio de Demoblaze') do
   home_page.visit_home
 end
 
-Entonces('veo las categorías {string}, {string} y {string}') do |phones, laptops, monitors|
-  expect(home_page).to have_categories(phones, laptops, monitors)
+Entonces('veo las siguientes categorías en el catálogo:') do |table|
+  categorias = table.raw.flatten
+  expect(home_page).to have_categories(*categorias)
 end
 
 Cuando('(que )selecciono la categoría {string}') do |category|
@@ -23,11 +24,11 @@ Cuando('(que )abro {string} desde la lista de productos') do |product|
 end
 
 Entonces('veo {string} como nombre del producto') do |product|
-  expect(home_page).to have_product_name(product)
+  expect(product_page).to have_product_name(product)
 end
 
 Entonces('veo {string} como precio del producto') do |price|
-  expect(home_page).to have_price(price)
+  expect(product_page).to have_price(price)
 end
 
 Cuando('pulso el botón {string} del catálogo') do |button|
@@ -48,18 +49,18 @@ Cuando('abro el catálogo desde {string}') do |enlace|
 end
 
 Entonces('veo la descripción y la imagen del producto') do
-  expect(home_page).to have_description_and_image
+  expect(product_page).to have_description_and_image
 end
 
 Cuando('regreso con el botón Atrás del navegador') do
-  page.go_back
+  home_page.go_back
 end
 
 Entonces('la descripción no contradice la capacidad indicada en {string}') do |nombre|
   esperadas = nombre.scan(/(\d+)\s*gb/i).flatten
   expect(esperadas).not_to be_empty, "El nombre #{nombre.inspect} no indica una capacidad en GB"
 
-  descritas = home_page.description_text.scan(/(\d+)\s*gb/i).flatten
+  descritas = product_page.description_text.scan(/(\d+)\s*gb/i).flatten
   expect(descritas - esperadas).to be_empty,
                                    "#{nombre.inspect} indica #{esperadas.join('/')} GB pero la descripción menciona #{descritas.join('/')} GB"
 end
@@ -68,7 +69,7 @@ Entonces('la descripción no contradice el tamaño en pulgadas indicado en {stri
   esperada = nombre[/(\d+)\s*\z/, 1]
   expect(esperada).not_to be_nil, "El nombre #{nombre.inspect} no termina en un tamaño"
 
-  descritas = home_page.description_text.scan(/(\d+(?:\.\d+)?)\s*[- ]?(?:inch(?:es)?|"|”|in\b)/i).flatten
+  descritas = product_page.description_text.scan(/(\d+(?:\.\d+)?)\s*[- ]?(?:inch(?:es)?|"|”|in\b)/i).flatten
   expect(descritas - [esperada]).to be_empty,
                                     "#{nombre.inspect} indica #{esperada} pulgadas pero la descripción menciona #{descritas.join('/')}"
 end
