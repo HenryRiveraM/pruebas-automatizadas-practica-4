@@ -1,6 +1,9 @@
 # language: es
 @smoke @SM-07
 Característica: Compra de productos en Demoblaze
+  Como comprador con productos en el carrito
+  Quiero confirmar o cancelar un pedido desde el formulario de compra
+  Para completar mi compra o volver al carrito sin perder mis productos
 
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
@@ -11,7 +14,10 @@ Característica: Compra de productos en Demoblaze
 
   Escenario: Confirmar una compra con datos ficticios
     Cuando abro el formulario "Place Order"
-    Y confirmo la compra con datos ficticios
+    Y confirmo la compra con los siguientes datos:
+      | campo   | valor               |
+      | nombre  | Comprador de prueba |
+      | tarjeta | 0000000000000000    |
     Y acepto la confirmación de compra y vuelvo al carrito
     Entonces la confirmación muestra "Thank you for your purchase!" con un identificador y un importe de "360 USD"
     Y el carrito queda vacío

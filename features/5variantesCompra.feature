@@ -1,6 +1,9 @@
 # language: es
 @smoke @SM-07
 Característica: Variantes del proceso de compra
+  Como comprador
+  Quiero validar distintos escenarios de compra con uno o varios productos y datos incompletos
+  Para asegurar que el formulario calcule los totales correctamente y exija los campos obligatorios
 
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
@@ -11,7 +14,7 @@ Característica: Variantes del proceso de compra
     Y abro el carrito
     Y el total del carrito es "360"
     Cuando abro el formulario "Place Order"
-    Y intento comprar con nombre "<nombre>" y tarjeta "<tarjeta>"
+    E intento comprar con nombre "<nombre>" y tarjeta "<tarjeta>"
     Entonces aparece el aviso de compra "Please fill out Name and Creditcard."
     Y el formulario de compra sigue visible
     Y veo "Samsung galaxy s6" con precio "360" en el carrito

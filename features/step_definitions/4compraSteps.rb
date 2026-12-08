@@ -6,8 +6,13 @@ Cuando('confirmo la compra con datos ficticios') do
   order_page.submit_fake_data
 end
 
+Cuando('confirmo la compra con los siguientes datos:') do |table|
+  datos = table.rows_hash
+  order_page.submit_with(datos.fetch('nombre'), datos.fetch('tarjeta'))
+end
+
 Cuando('acepto la confirmación de compra y vuelvo al carrito') do
-  @confirmacion_compra = order_page.confirm_and_return_to_cart
+  self.confirmacion_compra = order_page.confirm_and_return_to_cart
 end
 
 Entonces('la confirmación muestra {string} con un identificador y un importe de {string}') do |mensaje, importe|
