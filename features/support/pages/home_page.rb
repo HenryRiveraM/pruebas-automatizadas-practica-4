@@ -1,6 +1,7 @@
 require_relative 'base_page'
+require_relative 'product_page'
 
-# Catálogo principal: categorías del menú lateral, lista de productos y ficha de producto.
+# Catálogo principal (index.html): categorías del menú lateral, tarjetas y paginación.
 class HomePage < BasePage
   CATEGORIES = '.list-group'.freeze
   # Categorías filtrables de verdad: el menú también contiene el título "CATEGORIES",
@@ -47,18 +48,12 @@ class HomePage < BasePage
     end
   end
 
+  # Abre un producto desde el catálogo y devuelve su ProductPage (navegación POM).
   def open_product(name)
     within PRODUCT_LIST do
       click_link(name, exact: true)
     end
-  end
-
-  def has_product_name?(name)
-    has_css?('.name', exact_text: name)
-  end
-
-  def has_price?(price)
-    has_css?('.price-container', text: /\A#{Regexp.escape(price)}\s*\*includes tax\z/)
+    ProductPage.new
   end
 
   # Precio tal como aparece en la tarjeta del catálogo, sin abrir la ficha.
@@ -71,32 +66,12 @@ class HomePage < BasePage
     click_button(button, exact: true)
   end
 
-  # Exige descripción con texto real e imagen con un `src` efectivamente cargado.
-  def has_description_and_image?
-    return false unless has_css?('#more-information p', text: /\S/)
-    return false unless has_css?('#imgp img[src]')
-
-    !find('#imgp img')[:src].to_s.strip.empty?
-  end
-
-  # Texto de la descripción de la ficha (espera a que llegue con contenido real).
-  def description_text
-    find('#more-information p', text: /\S/).text
-  end
-
-  # Añade el producto que se está viendo en la ficha y acepta la alerta de confirmación.
-  def add_to_cart_from_detail
-    aceptando_alerta(/\AProduct added\.?\z/) do
-      click_link('Add to cart', exact: true)
-    end
-  end
-
-  # Recorre el catálogo y agrega cada producto indicado, uno por uno.
+  # Recorre el catálogo y agrega cada producto indicado, delegando en ProductPage.
   def add_products_to_cart(*products)
     products.each do |product|
       visit_home
-      open_product(product)
-      add_to_cart_from_detail
+      product_page = open_product(product)
+      product_page.add_to_cart
     end
   end
 end
