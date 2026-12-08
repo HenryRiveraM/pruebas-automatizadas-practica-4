@@ -1,6 +1,9 @@
 # language: es
 @smoke
 Característica: Carrito de compras de Demoblaze
+  Como comprador
+  Quiero agregar, consultar y eliminar productos de mi carrito de compras
+  Para revisar los artículos seleccionados y verificar el monto total antes de pagar
 
   Antecedentes:
     Dado que abro la página de inicio de Demoblaze
@@ -124,7 +127,7 @@ Característica: Carrito de compras de Demoblaze
 
   @SM-06
   Escenario: Agregar dos veces el mismo producto
-    Dado que agrego "Samsung galaxy s6" y "Samsung galaxy s6" al carrito
+    Cuando agrego "Samsung galaxy s6" y "Samsung galaxy s6" al carrito
     Y abro el carrito
     Entonces veo "Samsung galaxy s6" en el carrito
     Y el total del carrito es "720"
