@@ -119,7 +119,7 @@ Característica: Catálogo de productos de Demoblaze
   Escenario: Volver a la primera página con el botón Previous
     Dado que veo "Samsung galaxy s7" en la lista de productos
     Y pulso el botón "Next" del catálogo
-    Y veo "Apple monitor 24" en la lista de productos
+    Y veo "MacBook Pro" en la lista de productos
     Cuando pulso el botón "Previous" del catálogo
     Entonces veo "Samsung galaxy s7" en la lista de productos
-    Y no veo "Apple monitor 24" en la lista de productos
+    Y no veo "MacBook Pro" en la lista de productos
